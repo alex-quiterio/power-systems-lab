@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.02}
+h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{max-width:64ch;color:var(--muted);font-size:1.05rem}
+header.top{padding-block:36px 0;display:grid;gap:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend svg{flex:none}
+section{padding-block:40px 8px;display:grid;gap:18px}
+.section-head{display:grid;gap:6px}
+.section-head p{max-width:68ch;color:var(--muted)}
+section>*,.bench>*,.lab>*{min-width:0}

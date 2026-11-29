@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- build:head -->
+<title>Power Systems Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- /build:head -->
+<!-- build:styles -->
+<link rel="stylesheet" href="./styles/tokens.css">
+<link rel="stylesheet" href="./styles/base.css">
+<link rel="stylesheet" href="./styles/kinds.css">
+<link rel="stylesheet" href="./styles/nav.css">
+<link rel="stylesheet" href="./styles/controls.css">
+<link rel="stylesheet" href="./styles/bench.css">
+<link rel="stylesheet" href="./styles/record.css">
+<link rel="stylesheet" href="./styles/pair.css">
+<link rel="stylesheet" href="./styles/compare.css">
+<link rel="stylesheet" href="./styles/scorecards.css">
+<link rel="stylesheet" href="./styles/drift.css">
+<link rel="stylesheet" href="./styles/lessons.css">
+<!-- /build:styles -->
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- build:body -->
+
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <a class="brand" href="#overview">Power Systems Lab</a>
+    <div class="topnav-links" id="topnav-links">
+      <a href="#overview" data-view-link="overview">Overview</a>
+      <a href="#systems" data-view-link="systems">Systems</a>
+      <a href="#compare" data-view-link="compare">Compare</a>
+      <a href="#scorecard" data-view-link="scorecard">Scorecard</a>
+      <a href="#drift" data-view-link="drift">Drift</a>
+      <a href="#lessons" data-view-link="lessons">Lessons</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="top" data-view="overview">
+  <div class="eyebrow">Case file · as of 29 Nov 2026</div>
+  <h1>Power Systems Lab</h1>
+  <p class="lead">Every power system is a network of nodes that decide, carry out, and check decisions. Capture or knock out one node and watch what fails. The shape of the network decides how far the damage spreads.</p>
+</header>
+<div class="legend" data-view="overview systems compare" aria-label="Edge types">
+    <span><svg width="34" height="10"><line x1="1" y1="5" x2="26" y2="5" stroke="var(--command)" stroke-width="2"/><path d="M26 1 L33 5 L26 9 Z" fill="var(--command)"/></svg>Command: orders flow down</span>
+    <span><svg width="34" height="10"><line x1="1" y1="5" x2="26" y2="5" stroke="var(--mandate)" stroke-width="2" stroke-dasharray="2 3"/><path d="M26 1 L33 5 L26 9 Z" fill="var(--mandate)"/></svg>Mandate: legitimacy flows up</span>
+    <span><svg width="34" height="10"><line x1="1" y1="5" x2="30" y2="5" stroke="var(--check)" stroke-width="2" stroke-dasharray="6 3"/><line x1="31" y1="0" x2="31" y2="10" stroke="var(--check)" stroke-width="2.5"/></svg>Check: can block or hold to account</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--captured)"/></svg>Captured</span>
+    <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--offline)" stroke-width="1.5" stroke-dasharray="2 2"/></svg>Knocked out</span>
+</div>
+
+<section class="guide" data-view="overview" aria-label="What's here">
+  <div class="guide-grid">
+    <a class="guide-card" href="#systems"><b>Systems</b><span>Strike a node in any of 15 systems and watch what fails.</span></a>
+    <a class="guide-card" href="#compare"><b>Compare</b><span>Apply the same strike to two systems side by side, with insights.</span></a>
+    <a class="guide-card" href="#scorecard"><b>Scorecard</b><span>Every system measured and scored in one table.</span></a>
+    <a class="guide-card" href="#drift"><b>Drift</b><span>Watch power concentrate or spread over centuries.</span></a>
+    <a class="guide-card" href="#lessons"><b>Lessons</b><span>What carries across systems.</span></a>
+  </div>
+</section>
+
+<section id="kinds" aria-labelledby="h-kinds" data-view="overview">
+  <div class="section-head">
+    <div class="eyebrow">Definitions</div>
+    <h2 id="h-kinds">Kinds of power</h2>
+    <p>The systems fall into four groups by who holds power and whether the people governed can take it back. The lines blur: Russia holds elections, Japan is free but rarely changes party, and indexes such as V-Dem and Freedom House score countries on a scale rather than in boxes. Click a system to open it on the Systems page.</p>
+  </div>
+  <div class="kinds-grid" id="kinds-grid"></div>
+  <details class="glossary-wrap">
+    <summary>Terms used in the records</summary>
+    <dl class="glossary" id="glossary"></dl>
+  </details>
+</section>
+
+<section id="bench-section" aria-labelledby="h-bench" data-view="systems">
+  <div class="section-head">
+    <div class="eyebrow">Experiment</div>
+    <h2 id="h-bench">Strike a node</h2>
+    <p>Pick a system, choose what happens to a node, then click it. Moving dots show power flowing: orders down, mandates up, checks sideways. Hover a node to light up everything its influence reaches. <strong>Capture</strong> means the node now serves someone else's aim: its orders keep flowing, corrupted. <strong>Knock out</strong> means it simply stops. A captured node spreads to nodes it commands when its pressure outweighs their defences, which are their own independence plus the checks and mandates still healthy around them.</p>
+  </div>
+
+  <div class="tab-groups" id="tabs"></div>
+
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Strike mode">
+      <button type="button" data-mode="capture" aria-pressed="true" id="mode-capture">Capture</button>
+      <button type="button" data-mode="knockout" aria-pressed="false" id="mode-knockout">Knock out</button>
+    </div>
+    <label class="ctrl" for="norm">Checks actually used <input type="range" id="norm" min="0" max="100" value="100"><output id="norm-out">100%</output></label>
+    <label class="toggle" for="informal"><input type="checkbox" id="informal"> Show informal power</label>
+    <label class="toggle flow" for="flow"><input type="checkbox" id="flow"> Animate flow</label>
+    <button type="button" class="btn" id="reset">Reset</button>
+  </div>
+
+  <div class="bench">
+    <div class="specimen">
+      <div class="hint"><span id="hint">Click a node to capture it.</span><span id="nodecount" class="eyebrow"></span></div>
+      <div class="graph-scroll"><svg id="graph" viewBox="0 0 800 500" role="img" aria-label="Network diagram of the selected power system"></svg></div>
+    </div>
+    <div class="readings">
+      <div class="card">
+        <div class="meters">
+          <div class="meter"><small>Still working</small><b id="m-func">100%</b><div class="bar"><i id="bar-func" style="width:100%"></i></div></div>
+          <div class="meter"><small>Captured</small><b id="m-cap">0</b></div>
+          <div class="meter"><small>Knocked out</small><b id="m-off">0</b></div>
+        </div>
+      </div>
+      <div class="card decision"><h3>Can it still decide?</h3><div id="decisions"></div></div>
+      <div class="card weak">
+        <div class="card-head">
+          <h3>Weakest points</h3>
+          <button type="button" class="btn primary" id="rank">Rank them</button>
+        </div>
+        <div id="weak"><p class="empty">Tries every node one at a time, in the current mode, and ranks how much of the system each one takes down.</p></div>
+      </div>
+      <div class="card nodeinfo" id="nodeinfo"><p class="muted">Hover or focus a node to read what it is.</p></div>
+    </div>
+  </div>
+
+  <article class="record" id="record" aria-live="polite"></article>
+</section>
+
+<section id="pair-section" aria-labelledby="h-pair" data-view="compare">
+  <div class="section-head">
+    <div class="eyebrow">Experiment</div>
+    <h2 id="h-pair">Compare two systems</h2>
+    <p>Follow a path, or pick any two systems. Apply the same strike to the equivalent node in both and watch how differently they fail. Click nodes in either diagram to capture more.</p>
+  </div>
+  <div class="paths" id="paths"></div>
+  <div class="pair-controls">
+    <label class="ctrl" for="pair-a">Left <select id="pair-a"></select></label>
+    <button type="button" class="btn" id="pair-swap" aria-label="Swap the two systems">⇄</button>
+    <label class="ctrl" for="pair-b">Right <select id="pair-b"></select></label>
+    <label class="ctrl" for="pair-norm">Checks actually used <input type="range" id="pair-norm" min="0" max="100" value="100"><output id="pair-norm-out">100%</output></label>
+  </div>
+  <div class="scenarios" id="scenarios" role="group" aria-label="Strike to apply to both"></div>
+  <div class="pair">
+    <div class="pair-side">
+      <div class="pair-head" id="pair-head-a"></div>
+      <div class="graph-scroll"><svg id="pair-graph-a" class="pair-graph" viewBox="0 0 800 500" role="img" aria-label="Left system network"></svg></div>
+      <div class="pair-read" id="pair-read-a"></div>
+    </div>
+    <div class="pair-side">
+      <div class="pair-head" id="pair-head-b"></div>
+      <div class="graph-scroll"><svg id="pair-graph-b" class="pair-graph" viewBox="0 0 800 500" role="img" aria-label="Right system network"></svg></div>
+      <div class="pair-read" id="pair-read-b"></div>
+    </div>
+  </div>
+  <div class="pair-bottom">
+    <div class="card"><h3>Side by side</h3><div class="mirror" id="pair-bars"></div></div>
+    <div class="card"><h3>Insights</h3><div id="pair-insights" class="insights"></div></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-compare" data-view="scorecard">
+  <div class="section-head">
+    <div class="eyebrow">All systems</div>
+    <h2 id="h-compare">Scorecard</h2>
+    <p>One card per system. The numbers are measured on the models, with every check in use. The 1–5 dots are judgment calls: argue with them. Open a card on the Systems page or compare it with another.</p>
+  </div>
+  <div class="score-controls"><label class="ctrl" for="score-sort">Sort by <select id="score-sort"></select></label></div>
+  <div id="scorecards"></div>
+</section>
+
+<section aria-labelledby="h-drift" data-view="drift">
+  <div class="section-head">
+    <div class="eyebrow">Experiment</div>
+    <h2 id="h-drift">Drift over time</h2>
+    <p>Systems aren't static. Power that is gained makes the next gain easier, checks wear down when concentrated power goes after them, and people stop taking part when they feel they can't change anything. Forty actors share power. Set the forces and watch where it settles. This is a toy model for building intuition, not a forecast.</p>
+  </div>
+  <div class="lab">
+    <div class="card knobs">
+      <div class="knob"><span class="eyebrow">Start from</span><div class="presets" id="presets"></div></div>
+      <div class="knob"><div class="row"><label for="k-a">Power begets power</label><output id="o-a"></output></div><input type="range" id="k-a" min="0" max="100"><small>How much existing power helps win more: money, patronage, control of media.</small></div>
+      <div class="knob"><div class="row"><label for="k-b">Strength of checks</label><output id="o-b"></output></div><input type="range" id="k-b" min="0" max="100"><small>Term limits, courts, recall, a free press. They pull power back toward the middle, and erode when someone grows big enough to attack them.</small></div>
+      <div class="knob"><div class="row"><label for="k-q">Participation</label><output id="o-q"></output></div><input type="range" id="k-q" min="0" max="100"><small>How many people show up. It powers the checks and rebuilds them, and it drains as power concentrates.</small></div>
+      <div class="knob"><div class="row"><label for="k-t">External threat</label><output id="o-t"></output></div><input type="range" id="k-t" min="0" max="100"><small>War, emergency, siege. Rallies power to whoever is already strongest.</small></div>
+      <div class="runrow"><button type="button" class="btn primary" id="run">Run</button><button type="button" class="btn" id="step">+50 years</button><button type="button" class="btn" id="restart">Restart</button></div>
+    </div>
+    <div class="chartcard">
+      <div class="status-line"><span class="eyebrow">Now</span><b id="d-state">Plural</b><span id="d-detail" class="note"></span></div>
+      <svg id="drift" viewBox="0 0 640 300" role="img" aria-label="Line chart of concentration, checks and participation over time"></svg>
+      <div class="series">
+        <span><i style="background:var(--captured)"></i>Concentration of power</span>
+        <span><i style="background:var(--check)"></i>Strength of checks</span>
+        <span><i style="background:var(--mandate)"></i>Participation</span>
+      </div>
+      <div><span class="eyebrow">Who holds power now, largest first</span><svg id="strip" viewBox="0 0 640 46" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="lessons" aria-labelledby="h-lessons" data-view="lessons">
+  <div class="section-head"><div class="eyebrow">So far</div><h2 id="h-lessons">Lessons that carry across systems</h2><p>Click a lesson for the full explanation, the evidence behind it, and an experiment that shows it.</p></div>
+  <div class="lesson-grid" id="lesson-grid"></div>
+  <dialog id="lesson-dialog" class="lesson-dialog" aria-label="Lesson"></dialog>
+</section>
+
+<footer>
+  <p>The networks are simplified on purpose: a few dozen nodes stand in for institutions of millions of people, and the weights are my estimates to show each shape's logic, not measurements. Facts come from general knowledge up to mid-2026, with no live sources. Rojava's structures in particular were being folded into the Syrian state through 2025–26.</p>
+  <p>Next steps: add more systems (Switzerland, Venice, a cooperative, a DAO), let you edit weights, and connect the two experiments so drift reshapes the network itself.</p>
+</footer>
+</div>
+
+<!-- /build:body -->
+<!-- build:script -->
+<script type="module" src="./main.ts"></script>
+<!-- /build:script -->
+</body>
+</html>

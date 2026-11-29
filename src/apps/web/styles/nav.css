@@ -1,0 +1,17 @@
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)))}
+.topnav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;padding-block:10px;padding-inline:max(16px, env(safe-area-inset-left,0px));flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topnav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
+.topnav-links::-webkit-scrollbar{display:none}
+.topnav-links a{font:600 .9rem var(--body);color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:6px;white-space:nowrap}
+.topnav-links a:hover{color:var(--ink);background:var(--surface)}
+.topnav-links a[aria-current="page"]{color:var(--bg);background:var(--ink)}
+.topnav-links a:focus-visible,.brand:focus-visible{outline:2px solid var(--command);outline-offset:2px}
+.legend{padding-top:20px}
+.guide{padding-block:24px 0}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.guide-card{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.guide-card b{font-family:var(--display);font-size:1.05rem}
+.guide-card span{font-size:.85rem;color:var(--muted)}
+.guide-card:hover{border-color:var(--ink)}

@@ -1,0 +1,44 @@
+import type { LessonAction, SystemKey } from "@domain";
+import { mountBench } from "./views/bench.ts";
+import { renderKinds } from "./views/kinds.ts";
+import { mountScorecards } from "./views/compare.ts";
+import { mountDrift } from "./views/drift.ts";
+import { mountPair } from "./views/pair.ts";
+import { mountLessons } from "./views/lessons.ts";
+import { go, mountRouter } from "./router.ts";
+
+renderKinds();
+const bench = mountBench();
+const pair = mountPair();
+const drift = mountDrift();
+
+const openSystem = (key: SystemKey) => {
+  bench.open(key);
+  go("systems");
+};
+
+mountScorecards({
+  onOpen: openSystem,
+  onCompare: (key) => {
+    pair.openPair(key, pair.right);
+    go("compare");
+  },
+});
+
+mountLessons({
+  openSystem,
+  run(action: LessonAction) {
+    if (action.kind === "strike") {
+      bench.open(action.system, action);
+      go("systems");
+    } else if (action.kind === "path") {
+      pair.openPath(action.path);
+      go("compare");
+    } else {
+      go("drift");
+      drift.load(action.system, action.forces);
+    }
+  },
+});
+
+mountRouter();

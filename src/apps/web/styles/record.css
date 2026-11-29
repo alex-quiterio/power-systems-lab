@@ -1,0 +1,10 @@
+/* record */
+.record{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:grid;gap:16px}
+.record dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:0}
+@media (max-width:700px){.record dl{grid-template-columns:1fr}}
+.record dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.record dd{margin:3px 0 0;font-size:.92rem}
+.lesson{border-left:3px solid var(--captured);padding:4px 0 4px 14px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.3}
+.record .regime{font-family:var(--display);font-weight:700;font-size:1.05rem;margin-top:-8px}
+.record .terms{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:.84rem;color:var(--muted);max-width:90ch}
+.record .terms b{color:var(--ink);font-weight:600}

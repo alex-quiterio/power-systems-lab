@@ -1,0 +1,21 @@
+/* drift */
+.lab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:880px){.lab{grid-template-columns:1fr}}
+.knobs{display:grid;gap:14px}
+.knob{display:grid;gap:4px}
+.knob .row{display:flex;justify-content:space-between;font-size:.86rem;font-weight:500}
+.knob .row output{font-family:var(--mono);font-weight:400}
+.knob input{width:100%}
+.knob small{color:var(--muted);font-size:.78rem;line-height:1.4}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+.presets .btn[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.runrow{display:flex;gap:8px;flex-wrap:wrap}
+.chartcard{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:10px;min-width:0}
+#drift{width:100%;height:auto;display:block}
+#drift text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.series{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.82rem;color:var(--muted)}
+.series span{display:inline-flex;gap:6px;align-items:center}
+.series i{width:16px;height:3px;border-radius:2px;display:block}
+.status-line{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.status-line b{font-family:var(--display);font-size:1.25rem;font-weight:800}
+#strip{width:100%;height:46px;display:block}

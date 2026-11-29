@@ -1,0 +1,23 @@
+{
+  "name": "power-systems-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive lab for comparing how power flows, fails and drifts in centralised and decentralised systems.",
+  "scripts": {
+    "web:dev": "bun --hot src/apps/web/index.html",
+    "web:build": "bun scripts/build.ts",
+    "cli:weak": "bun src/apps/cli/weak-points.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "check": "bun run typecheck && bun run lint && bun test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/bun": "^1.4.5",
+    "eslint": "^9.39.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.2"
+  }
+}

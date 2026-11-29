@@ -1,0 +1,15 @@
+/* compare */
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1580px;font-size:.88rem}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+td .sub{display:block;color:var(--muted);font-size:.76rem;font-family:var(--body)}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:block}
+.dots i.f{background:var(--ink)}
+tr.group td{font-family:var(--mono);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+.note{font-size:.82rem;color:var(--muted);max-width:75ch}
+thead tr.groups th{color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:6px}
+thead tr.groups th+th{border-left:1px solid var(--line)}
