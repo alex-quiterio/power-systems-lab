@@ -5,9 +5,11 @@ North Korea (single apex), China and Vietnam (party-states), Russia (a federatio
 (separated powers), Canada (Westminster federation), Switzerland (a collegial executive and direct democracy), the European Union (pooled sovereignty with two voting rulebooks), the African Union (a consensus union that suspends coup governments), the Arab League (a club whose majority decisions bind only those who vote for them), the UN
 Charter system (sovereign states around a veto-holding core) Rojava (confederated communes), the Zapatistas (rotating indigenous self-government) and the Kurds across four states (a nation with no centre).
 
-The Overview starts with five **learning paths**: questions such as "Is democracy slow, and is that bad?" that walk you through five experiments across the pages. You guess first, run each experiment, see why, and finish with takeaways and a question to keep (copyable as text). Tests check every answer against the models.
+The Overview starts with a quest map of eight **learning paths** in four chapters (the basics of power, democracy under strain, hidden and spread-out power, between states): questions such as "Is democracy slow, and is that bad?" that walk you through five experiments across the pages. You guess first, run each experiment, see why, and finish with takeaways and a question to keep (copyable as text). Tests check every answer against the models.
 
-The page has eight sections in a top menu, each with its own link (`#overview`, `#systems`, `#compare`, `#scorecard`, `#drift`, `#feedback`, `#lessons`, `#method`):
+The page has nine sections in a top menu, each with its own link (`#overview`, `#power`, `#systems`, `#compare`, `#scorecard`, `#drift`, `#feedback`, `#lessons`, `#method`):
+
+- **Kinds of power** (Power): five ways of sorting power, each kind with a live example in the lab: how it travels (command, mandate, check, informal), where it comes from (Mann), its three faces (Dahl, Bachrach & Baratz, Lukes), why people obey (Weber), and hard and soft power (Nye). A ten-question quiz, then the kinds of systems.
 
 - **Strike a node** (Systems): capture or knock out any node and watch the damage cascade. Lower
   "checks actually used" to see what the same wiring does when people stop using their checks.

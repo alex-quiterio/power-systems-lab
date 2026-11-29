@@ -1,4 +1,4 @@
-import { LEARNING_PATHS, type LearningPath, type LessonAction } from "@domain";
+import { LEARNING_PATHS, QUEST_CHAPTERS, type LearningPath, type LessonAction } from "@domain";
 import { preferences } from "@infrastructure";
 import { byId, escapeHtml } from "../dom.ts";
 
@@ -9,14 +9,16 @@ interface Saved {
   /** Per path, per step: the option the viewer picked, -1 for "ran without guessing", null for not run yet. */
   answers: Record<string, Array<number | null>>;
   collapsed: boolean;
+  /** Completed quests: the best number of guesses called right. Survives replays. */
+  done: Record<string, number>;
 }
 
 function load(): Saved {
   try {
     const s = JSON.parse(preferences.get(STORE) ?? "") as Partial<Saved>;
-    return { active: s.active ?? null, answers: s.answers ?? {}, collapsed: !!s.collapsed };
+    return { active: s.active ?? null, answers: s.answers ?? {}, collapsed: !!s.collapsed, done: s.done ?? {} };
   } catch {
-    return { active: null, answers: {}, collapsed: false };
+    return { active: null, answers: {}, collapsed: false, done: {} };
   }
 }
 
@@ -25,7 +27,7 @@ export interface LearningHandlers {
   home(): void;
 }
 
-/** Guided paths: cards on the Overview, a dock that walks through each step, and an insight card at the end. */
+/** Guided paths: a quest map on the Overview, a dock that walks through each step, and an insight card at the end. */
 export function mountLearning(handlers: LearningHandlers) {
   const saved = load();
   const save = () => preferences.set(STORE, JSON.stringify(saved));
@@ -39,20 +41,49 @@ export function mountLearning(handlers: LearningHandlers) {
   const rightCount = (p: LearningPath) => answersOf(p).filter((a, i) => a === p.steps[i]!.answer).length;
   const finished = (p: LearningPath) => answersOf(p).every((a) => a !== null);
 
+  /** The quest map: four chapters along a trail, one station per path, with the next suggested quest lit up. */
   function renderGrid() {
-    grid.innerHTML = LEARNING_PATHS.map((p) => {
-      const ans = answersOf(p);
-      const ran = ans.filter((a) => a !== null).length;
-      const status = finished(p) ? `Done · ${rightCount(p)} of ${p.steps.length} called right` : ran ? `Step ${ran + 1} of ${p.steps.length}` : `${p.steps.length} steps · about ${p.minutes} min`;
-      const cta = finished(p) ? "Again" : ran ? "Continue" : "Start";
-      const dots = ans.map((a, i) => `<i class="${a === null ? "" : a === p.steps[i]!.answer ? "right" : "ran"}"></i>`).join("");
-      return `<button type="button" class="lp-card" data-path="${p.id}">
-        <b>${escapeHtml(p.question)}</b>
-        <span class="lp-blurb">${escapeHtml(p.blurb)}</span>
-        <span class="lp-meta"><span class="lp-dots" aria-hidden="true">${dots}</span>${escapeHtml(status)}</span>
-        <span class="lp-cta">${cta} →</span>
-      </button>`;
-    }).join("");
+    const order = QUEST_CHAPTERS.flatMap((c) => c.paths);
+    const next = order.find((id) => !(id in saved.done));
+    const completed = order.filter((id) => id in saved.done).length;
+    const right = order.reduce((n, id) => n + (saved.done[id] ?? 0), 0);
+    const total = order.reduce((n, id) => n + (pathOf(id)?.steps.length ?? 0), 0);
+    let number = 0;
+    const station = (id: string) => {
+      const p = pathOf(id)!;
+      number += 1;
+      const ran = answersOf(p).filter((a) => a !== null).length;
+      const isDone = id in saved.done;
+      const inProgress = ran > 0 && !finished(p);
+      const state = isDone ? "done" : inProgress ? "going" : id === next ? "next" : "";
+      const best = saved.done[id];
+      const stars = isDone ? `<span class="q-stars" aria-label="${best} of ${p.steps.length} called right">${"★".repeat(best!)}${"☆".repeat(p.steps.length - best!)}</span>` : "";
+      const meta = isDone ? stars : inProgress ? `${ran} of ${p.steps.length} steps done` : `${p.steps.length} steps · ${p.minutes} min`;
+      const cta = inProgress ? "Continue" : isDone ? "Replay" : id === next ? "Start here" : "Start";
+      return `<li class="q-station ${state}">
+        <button type="button" data-path="${p.id}">
+          <span class="q-badge" aria-hidden="true">${isDone ? "✓" : number}</span>
+          <span class="q-text">
+            ${state === "next" ? `<span class="q-flag">Next quest</span>` : ""}
+            <b>${escapeHtml(p.question)}</b>
+            <span class="q-blurb">${escapeHtml(p.blurb)}</span>
+            <span class="q-meta">${meta}</span>
+            <span class="q-cta">${cta} →</span>
+          </span>
+        </button>
+      </li>`;
+    };
+    grid.innerHTML = `
+      <div class="q-progress">
+        <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${order.length}" aria-valuenow="${completed}" aria-label="Quests completed"><i style="width:${(completed / order.length) * 100}%"></i></div>
+        <span><b>${completed} of ${order.length}</b> quests complete${completed ? ` · <b>${right} of ${total}</b> guesses right` : ""}${completed === order.length ? " · every quest done. Replay one to beat your score." : ""}</span>
+      </div>
+      <ol class="q-map">${QUEST_CHAPTERS.map(
+        (c, i) => `<li class="q-chapter${c.paths.every((id) => id in saved.done) ? " done" : ""}">
+          <div class="q-chapter-head"><span class="eyebrow">Chapter ${i + 1}</span><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.blurb)}</p></div>
+          <ol class="q-stations">${c.paths.map(station).join("")}</ol>
+        </li>`,
+      ).join("")}</ol>`;
     grid.querySelectorAll<HTMLButtonElement>("[data-path]").forEach((b) => b.addEventListener("click", () => start(b.dataset.path!)));
   }
 
@@ -188,10 +219,14 @@ export function mountLearning(handlers: LearningHandlers) {
   function showInsight(p: LearningPath) {
     const ans = answersOf(p);
     const right = rightCount(p);
+    const firstTime = !(p.id in saved.done);
+    saved.done[p.id] = Math.max(saved.done[p.id] ?? 0, right);
+    const completed = QUEST_CHAPTERS.flatMap((c) => c.paths).filter((id) => id in saved.done).length;
+    const quests = LEARNING_PATHS.length;
     const n = p.steps.length;
     const mood = right === n ? "Every hunch held up." : right >= n - 1 ? "Sharp hunches." : right >= n / 2 ? "Some of the model surprised you." : "The model surprised you. That's where the learning is.";
     insight.innerHTML = `<div class="lesson-detail lp-insight-body">
-      <div class="lesson-top"><span class="eyebrow">Path complete</span><button type="button" class="btn" data-close>Close</button></div>
+      <div class="lesson-top"><span class="eyebrow">${firstTime ? "Quest complete" : "Quest replayed"} · ${completed} of ${quests} done</span><button type="button" class="btn" data-close>Close</button></div>
       <h2>${escapeHtml(p.question)}</h2>
       <p class="lp-score"><b>${right} of ${n}</b> guesses right. ${mood}</p>
       <div class="eyebrow">What to take away</div>

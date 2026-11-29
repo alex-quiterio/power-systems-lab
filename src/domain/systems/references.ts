@@ -57,6 +57,12 @@ export const REFERENCES = {
   higgs1987: { cite: "Higgs 1987", full: "Higgs, R. (1987). Crisis and Leviathan: Critical Episodes in the Growth of American Government. Oxford University Press." },
   lee1997: { cite: "Lee, Padmanabhan & Whang 1997", full: "Lee, H. L., Padmanabhan, V. & Whang, S. (1997). Information distortion in a supply chain: The bullwhip effect. Management Science, 43(4), 546–558." },
   scott1998: { cite: "Scott 1998", full: "Scott, J. C. (1998). Seeing Like a State. Yale University Press." },
+  bachrach1962: { cite: "Bachrach & Baratz 1962", full: "Bachrach, P. & Baratz, M. S. (1962). Two faces of power. American Political Science Review, 56(4), 947–952." },
+  dahl1957: { cite: "Dahl 1957", full: "Dahl, R. A. (1957). The concept of power. Behavioral Science, 2(3), 201–215." },
+  lukes1974: { cite: "Lukes 1974", full: "Lukes, S. (1974; 2nd ed. 2005). Power: A Radical View. Macmillan." },
+  mann1986: { cite: "Mann 1986", full: "Mann, M. (1986). The Sources of Social Power, Vol. 1: A History of Power from the Beginning to AD 1760. Cambridge University Press." },
+  nye2004: { cite: "Nye 2004", full: "Nye, J. S. (2004). Soft Power: The Means to Success in World Politics. PublicAffairs." },
+  weber1922: { cite: "Weber 1922", full: "Weber, M. (1922; Eng. trans. 1978). Economy and Society. University of California Press." },
 } as const;
 
 export type RefKey = keyof typeof REFERENCES;

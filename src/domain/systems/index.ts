@@ -22,6 +22,7 @@ export { JUDGMENTS } from "./judgments.ts";
 export { ROLES, ROLE_LABELS, type Role } from "./roles.ts";
 export { COMPARISON_PATHS, type ComparisonPath } from "./paths.ts";
 export { LESSONS, type Lesson, type LessonAction } from "./lessons.ts";
+export { POWER_FAMILIES, POWER_QUIZ, type PowerFamily, type PowerForm, type PowerQuizItem } from "./forms.ts";
 export { REFERENCES, type RefKey } from "./references.ts";
 export { TERMS, SYSTEM_TYPES, type TermKey } from "./glossary.ts";
 

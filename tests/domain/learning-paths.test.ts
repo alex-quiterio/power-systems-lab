@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { COMPARISON_PATHS, LEARNING_PATHS, type LessonAction } from "@domain";
+import { COMPARISON_PATHS, LEARNING_PATHS, QUEST_CHAPTERS, type LessonAction } from "@domain";
 import { DRIFT_HORIZON, DriftSession, FeedbackSession, OUTCOME_LABELS, evaluateScenario, evaluateStrike, rankWeakPoints } from "@application";
 
 type Of<K extends LessonAction["kind"]> = Extract<LessonAction, { kind: K }>;
@@ -99,4 +99,54 @@ describe("spot the weak point", () => {
     expect(ko[0]!.lost).toBeGreaterThan(0.8);
     expect(rankWeakPoints("cn", "capture", 1, false)[0]!.lost).toBeGreaterThan(0.9);
   });
+});
+
+describe("unions, hidden power and the world", () => {
+  test("unions: unanimity, population majorities, vetoes, and a slow crisis response", () => {
+    const hu = strike(step("unions", 0).action as Of<"strike">);
+    expect(hu.verdicts.map((v) => v.title)).toEqual(["Qualified majority", "Vetoed"]);
+    const big = strike(step("unions", 1).action as Of<"strike">);
+    expect(big.verdicts[0]!.title).toBe("Blocking minority");
+    expect(big.workingShare).toBeGreaterThan(0.85);
+    const un = strike(step("unions", 2).action as Of<"strike">);
+    expect(un.verdicts[0]!.title).toBe("Vetoed");
+    expect(un.workingShare).toBeGreaterThan(0.9);
+    const au = strike(step("unions", 3).action as Of<"strike">);
+    expect(au.verdicts.map((v) => v.level)).toEqual(["bad", "ok", "ok"]);
+  });
+
+  test("hidden: elections without power, one vertical against many centres, informal reach", () => {
+    const ir = strike(step("hidden", 0).action as Of<"strike">);
+    expect(ir.verdicts[0]!.title).toBe("Captured");
+    expect(ir.verdicts[1]!.level).toBe("ok");
+    const path = COMPARISON_PATHS.find((p) => p.id === (step("hidden", 1).action as Of<"path">).path)!;
+    const none = { captured: new Set<string>(), offline: new Set<string>() };
+    expect(evaluateScenario(path.a, path.try, none, 1, false).result.workingShare).toBeLessThan(0.15);
+    expect(evaluateScenario(path.b, path.try, none, 1, false).result.workingShare).toBeGreaterThan(0.8);
+    const ru = strike(step("hidden", 2).action as Of<"strike">).outcome.captured;
+    for (const id of ["oligarchs", "pmc", "court", "duma"]) expect(ru.has(id)).toBe(true);
+    expect(strike(step("hidden", 3).action as Of<"strike">).verdicts[0]!.level).toBe("ok");
+    const weak = strike(step("hidden", 4).action as Of<"strike">);
+    expect(weak.verdicts[0]!.title).toBe("Captured");
+    expect([...weak.outcome.captured].sort()).toEqual(["ex", "gc", "pyd", "r2", "r3", "sdf"]);
+  });
+
+  test("world: five vetoes, one friend inside, clubs, borders, pandemics and war", () => {
+    const ranked = rankWeakPoints("un", "capture", 1, false);
+    const p5 = ["cn", "fr", "ru", "uk", "usa"];
+    for (const id of p5) expect(ranked.find((w) => w.id === id)!.decisionLost).toBe(true);
+    expect(strike(step("world", 0).action as Of<"strike">).verdicts[0]!.title).toBe("Vetoed");
+    expect(strike(step("world", 2).action as Of<"strike">).verdicts[0]!.title).toBe("Majority only");
+    const kd = strike(step("world", 3).action as Of<"strike">);
+    expect([...kd.outcome.captured].sort()).toEqual(["ir", "irprov"]);
+    expect(kd.verdicts[0]!.title).toBe("2 self-ruled");
+    expect(feedback(step("world", 4).action as Of<"feedback">).closed!).toBeGreaterThan(36);
+    expect(drift(step("world", 5).action as Of<"drift">).regime).toBe("Captured");
+    expect(drift({ kind: "drift", label: "", system: "un" }).regime).toBe("Plural");
+  });
+});
+
+test("the quest map holds every path exactly once", () => {
+  const ids = QUEST_CHAPTERS.flatMap((c) => c.paths);
+  expect([...ids].sort()).toEqual(LEARNING_PATHS.map((p) => p.id).sort());
 });

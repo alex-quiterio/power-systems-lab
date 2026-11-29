@@ -10,6 +10,7 @@ import { go, mountRouter } from "./router.ts";
 import { mountBackdrop } from "./views/backdrop.ts";
 import { renderReferences } from "./views/method.ts";
 import { mountLearning } from "./views/learning.ts";
+import { mountPower } from "./views/power.ts";
 
 mountBackdrop();
 renderKinds();
@@ -51,5 +52,6 @@ function run(action: LessonAction, autoplay = false) {
 
 const lessons = mountLessons({ openSystem, run: (action) => run(action) });
 mountLearning({ run: (action) => run(action, true), home: () => go("overview") });
+mountPower({ run: (action) => run(action) });
 
 mountRouter();
