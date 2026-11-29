@@ -46,7 +46,7 @@ export interface HealthView {
   node(id: string): PowerNode;
 }
 
-export type SystemKey = "nk" | "cn" | "vn" | "ru" | "jp" | "in" | "us" | "ca" | "eu" | "un" | "rj" | "kd" | "ir" | "zp" | "mm" | "au" | "al";
+export type SystemKey = "nk" | "cn" | "vn" | "ru" | "jp" | "in" | "us" | "ca" | "eu" | "un" | "rj" | "kd" | "ir" | "zp" | "mm" | "au" | "al" | "ch";
 
 export const RECORD_FIELDS = [
   "Topology",

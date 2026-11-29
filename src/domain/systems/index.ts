@@ -15,6 +15,7 @@ import { iran } from "./iran.ts";
 import { myanmar } from "./myanmar.ts";
 import { africanUnion } from "./african-union.ts";
 import { arabLeague } from "./arab-league.ts";
+import { switzerland } from "./switzerland.ts";
 import { zapatistas } from "./zapatistas.ts";
 
 export { JUDGMENTS } from "./judgments.ts";
@@ -58,7 +59,7 @@ export const SYSTEM_GROUPS: SystemGroup[] = [
       "A free press and freedom to organise",
       "Losers hand over power peacefully",
     ],
-    keys: ["jp", "in", "ca", "us"],
+    keys: ["jp", "in", "ca", "us", "ch"],
   },
   {
     title: "Unions of states",
@@ -87,5 +88,5 @@ export const SYSTEM_GROUPS: SystemGroup[] = [
 
 export const SYSTEM_ORDER: SystemKey[] = SYSTEM_GROUPS.flatMap((g) => g.keys);
 export const groupOf = (key: SystemKey): SystemGroup => SYSTEM_GROUPS.find((g) => g.keys.includes(key))!;
-export const SYSTEMS: Record<SystemKey, PowerSystem> = { nk: northKorea, vn: vietnam, jp: japan, cn: china, ru: russia, in: india, ca: canada, us: unitedStates, eu: europeanUnion, un: unCharter, rj: rojava, kd: kurds, ir: iran, zp: zapatistas, mm: myanmar, au: africanUnion, al: arabLeague };
+export const SYSTEMS: Record<SystemKey, PowerSystem> = { nk: northKorea, vn: vietnam, jp: japan, cn: china, ru: russia, in: india, ca: canada, us: unitedStates, eu: europeanUnion, un: unCharter, rj: rojava, kd: kurds, ir: iran, zp: zapatistas, mm: myanmar, au: africanUnion, al: arabLeague, ch: switzerland };
 export const isSystemKey = (v: unknown): v is SystemKey => typeof v === "string" && (SYSTEM_ORDER as string[]).includes(v);

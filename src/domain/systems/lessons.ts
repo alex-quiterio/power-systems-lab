@@ -384,6 +384,23 @@ export const LESSONS: Lesson[] = [
     refs: ["barnett2007", "hirschman1970"],
   },
   {
+    id: "collegial",
+    title: "Split the executive, and voters become a check",
+    summary: "Switzerland has no head of government and lets voters overrule Parliament, so no single node is worth capturing.",
+    detail: [
+      "The Federal Council's seven members decide by majority and defend decisions together. Since 1959 the seats have been shared among the main parties. Capturing one councillor captures one vote in seven.",
+      "Voters are a node with check power, not just a source of mandates: 50,000 signatures force a referendum on any new law, 100,000 put a constitutional amendment to a vote, and constitutional change needs a majority of both people and cantons.",
+      "The model shows the trade-off: capture four councillors and the executive turns, while laws stay subject to referendum. The cost is speed, and courts cannot strike down federal laws, so the people are the last check (Article 190).",
+    ],
+    systems: ["ch", "nk", "us"],
+    actions: [
+      { kind: "strike", label: "Capture three Swiss councillors", system: "ch", captured: ["ddps", "fdfa", "fdf"] },
+      { kind: "strike", label: "Capture four", system: "ch", captured: ["ddps", "fdfa", "fdf", "fdha"] },
+      { kind: "path", label: "Compare North Korea and Switzerland", path: "seven" },
+    ],
+    refs: ["lijphart1999", "tsebelis2002"],
+  },
+  {
     id: "pressure",
     title: "Pressure pulls power to the centre",
     summary: "War, emergency and apathy concentrate power, and once checks erode, the slide feeds itself.",

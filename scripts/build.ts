@@ -38,7 +38,7 @@ const site = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="An interactive lab for comparing how power flows, fails and drifts in 17 political systems.">
+<meta name="description" content="An interactive lab for comparing how power flows, fails and drifts in 18 political systems.">
 ${block("head")}
 <style>${reset}</style>
 <style>

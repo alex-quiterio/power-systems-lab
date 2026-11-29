@@ -2,7 +2,7 @@
 
 An interactive lab for learning how power flows, fails and drifts in different systems:
 North Korea (single apex), China and Vietnam (party-states), Russia (a federation run as a power vertical), Iran (a theocratic hybrid), Myanmar (a military junta in a civil war), Japan (one-party dominance in a free system), India (parliamentary federation at scale), the United States
-(separated powers), Canada (Westminster federation), the European Union (pooled sovereignty with two voting rulebooks), the African Union (a consensus union that suspends coup governments), the Arab League (a club whose majority decisions bind only those who vote for them), the UN
+(separated powers), Canada (Westminster federation), Switzerland (a collegial executive and direct democracy), the European Union (pooled sovereignty with two voting rulebooks), the African Union (a consensus union that suspends coup governments), the Arab League (a club whose majority decisions bind only those who vote for them), the UN
 Charter system (sovereign states around a veto-holding core) Rojava (confederated communes), the Zapatistas (rotating indigenous self-government) and the Kurds across four states (a nation with no centre).
 
 The page has six sections in a top menu, each with its own link (`#overview`, `#systems`, `#compare`, `#scorecard`, `#drift`, `#lessons`):
@@ -18,7 +18,7 @@ Live at https://alex-quiterio.github.io/power-systems-lab/, deployed by GitHub A
 ## Layout
 
 ```
-src/domain/          network model, cascade engine, the seventeen systems, grouped, drift model (no dependencies)
+src/domain/          network model, cascade engine, the eighteen systems, grouped, drift model (no dependencies)
 src/application/     use cases: evaluate a strike, rank weak points, compare, drift session
 src/infrastructure/  browser storage
 src/apps/web/        index.html, views, styles split by concern

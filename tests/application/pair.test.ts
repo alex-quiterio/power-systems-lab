@@ -51,3 +51,15 @@ test("scorecards cover every system", async () => {
   const { buildScorecards } = await import("@application");
   expect(buildScorecards().length).toBe(Object.keys(SYSTEMS).length);
 });
+
+test("a drift run records shocks and regime changes as events, and the viewer's interventions", async () => {
+  const { DriftSession } = await import("@application");
+  const s = new DriftSession("us");
+  s.advance(100);
+  s.setForce("threat", 90);
+  s.setForce("checks", 20);
+  s.advance(300);
+  expect(s.snapshots.length).toBe(s.history.length);
+  expect(s.events.some((e) => e.kind === "user" && e.year === 100)).toBe(true);
+  expect(s.events.some((e) => e.kind === "regime")).toBe(true);
+});

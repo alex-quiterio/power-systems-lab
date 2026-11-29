@@ -62,7 +62,7 @@
 
 <section class="guide" data-view="overview" aria-label="What's here">
   <div class="guide-grid">
-    <a class="guide-card" href="#systems"><b>Systems</b><span>Strike a node in any of 17 systems and watch what fails.</span></a>
+    <a class="guide-card" href="#systems"><b>Systems</b><span>Strike a node in any of 18 systems and watch what fails.</span></a>
     <a class="guide-card" href="#compare"><b>Compare</b><span>Apply the same strike to two systems side by side, with insights.</span></a>
     <a class="guide-card" href="#scorecard"><b>Scorecard</b><span>One card per system: its weak points, scores and drift.</span></a>
     <a class="guide-card" href="#drift"><b>Drift</b><span>Watch power concentrate or spread over centuries.</span></a>
@@ -192,13 +192,15 @@
     </div>
     <div class="chartcard">
       <div class="status-line"><span class="eyebrow">Now</span><b id="d-state">Plural</b><span id="d-detail" class="note"></span></div>
-      <svg id="drift-chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of concentration, checks and participation over time"></svg>
+      <p class="chart-hint">Hover to read any year · click to pin it · focus the chart and use ← → (Shift for 10 years) · dots along the top mark events</p>
+      <svg id="drift-chart" viewBox="0 0 640 300" tabindex="0" role="img" aria-label="Line chart of concentration, checks and participation over time. Use the arrow keys to step through years."></svg>
       <div class="series">
         <span><i style="background:var(--captured)"></i>Concentration of power</span>
         <span><i style="background:var(--check)"></i>Strength of checks</span>
         <span><i style="background:var(--mandate)"></i>Participation</span>
       </div>
-      <div><span class="eyebrow">Who holds power now, largest first</span><svg id="strip" viewBox="0 0 640 46" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div><span class="eyebrow" id="strip-label">Who holds power now, largest first</span><svg id="strip" viewBox="0 0 640 46" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="events-panel"><span class="eyebrow">What happened</span><ol class="d-events" id="d-events"></ol></div>
     </div>
   </div>
 </section>

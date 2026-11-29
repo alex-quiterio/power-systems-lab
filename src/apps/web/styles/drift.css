@@ -23,3 +23,18 @@
 #strip{width:100%;height:46px;display:block}
 output.param{font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums;white-space:nowrap;padding:2px 6px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
 .knob .lvl{color:var(--ink);font-weight:600}
+#drift-chart{cursor:crosshair;touch-action:pan-y}
+#drift-chart:focus-visible{outline:2px solid var(--command);outline-offset:4px;border-radius:4px}
+#drift-chart .tip-head{font-family:var(--body);font-size:12px;font-weight:700;fill:var(--ink)}
+#drift-chart .tip-line{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.chart-hint{font-size:.78rem;color:var(--muted)}
+.events-panel{display:grid;gap:6px}
+.d-events{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:260px;overflow-y:auto;position:relative}
+.d-events li.empty{font-size:.85rem;color:var(--muted)}
+.d-events button{width:100%;display:grid;grid-template-columns:10px 3rem 1fr;gap:10px;align-items:start;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 8px;color:var(--ink);font:inherit;cursor:pointer}
+.d-events button:hover{background:var(--surface-2)}
+.d-events button.on{border-color:var(--ink);background:var(--surface-2)}
+.ev-dot{width:9px;height:9px;border-radius:50%;margin-top:5px}
+.ev-year{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:1px}
+.ev-body{display:grid;gap:1px;font-size:.84rem}
+.ev-body span{color:var(--muted);font-size:.8rem}

@@ -105,6 +105,19 @@ export const COMPARISON_PATHS: ComparisonPath[] = [
     try: { role: "top", mode: "knockout" },
   },
   {
+    id: "seven",
+    title: "Seven leaders or one",
+    a: "nk",
+    b: "ch",
+    question: "The most centralised executive here and the most divided. What does each buy?",
+    insights: [
+      "North Korea's power runs through one person. Switzerland's executive is seven equals who decide by majority, with a president who rotates yearly and has no extra power.",
+      "Capture North Korea's leader and the whole state follows. Capture one Swiss councillor and nothing moves; it takes four of seven to turn the executive.",
+      "The price of Switzerland's design is speed: reforms can take years and are often stopped by referendum.",
+    ],
+    try: { role: "top", mode: "capture" },
+  },
+  {
     id: "communes",
     title: "Communes vs caracoles",
     a: "rj",

@@ -16,6 +16,8 @@ export interface DriftSample {
   concentration: number;
   checks: number;
   participation: number;
+  /** Set when a random shock hit one actor this year: which actor, and its share afterwards. */
+  shock?: { actor: number; share: number };
 }
 
 export interface DriftState {
@@ -32,6 +34,7 @@ export const DRIFT_PRESETS: Record<SystemKey, Forces> = {
   nk: { accumulation: 80, checks: 5, participation: 5, threat: 60 },
   cn: { accumulation: 65, checks: 15, participation: 10, threat: 35 },
   in: { accumulation: 50, checks: 45, participation: 65, threat: 30 },
+  ch: { accumulation: 35, checks: 75, participation: 60, threat: 10 },
   ca: { accumulation: 45, checks: 55, participation: 55, threat: 15 },
   vn: { accumulation: 55, checks: 25, participation: 15, threat: 30 },
   jp: { accumulation: 50, checks: 50, participation: 45, threat: 20 },
@@ -100,6 +103,7 @@ export function initialDrift(kind: SystemKey, forces: Forces, seed = 11): DriftS
     ru: () => withBig(1, 0.55),
     in: () => withBig(5, 0.35),
     ca: () => withBig(4, 0.35),
+    ch: () => withBig(7, 0.35),
     us: () => withBig(6, 0.48),
     eu: () => withBig(4, 0.4),
     un: () => withBig(5, 0.5),
@@ -138,9 +142,10 @@ export function stepDrift(state: DriftState, forces: Forces): DriftSample {
     y += RATE * t * 0.12 * ((i === strongest ? 1 : 0) - y); // threat rallies to the strongest
     return Math.max(y, 1e-6);
   });
+  let shocked = -1;
   if (state.random() < 0.08) {
-    const i = Math.floor(state.random() * n);
-    next[i]! *= 1 + 0.8 * state.random(); // a shock: scandal, windfall, war
+    shocked = Math.floor(state.random() * n);
+    next[shocked]! *= 1 + 0.8 * state.random(); // a shock: scandal, windfall, war
   }
   next = normalise(next);
 
@@ -153,5 +158,5 @@ export function stepDrift(state: DriftState, forces: Forces): DriftSample {
   state.shares = next;
   state.checks = checks;
   state.participation = participation;
-  return { concentration: concentration(next), checks, participation };
+  return { concentration: concentration(next), checks, participation, ...(shocked >= 0 ? { shock: { actor: shocked, share: next[shocked]! } } : {}) };
 }

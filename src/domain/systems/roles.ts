@@ -22,6 +22,7 @@ export const ROLES: Record<SystemKey, Partial<Record<Role, string>>> = {
   ir: { top: "leader", legislature: "majlis", army: "irgc", courts: "judiciary", security: "basij", largest: "tehran" },
   jp: { top: "pm", legislature: "hor", army: "sdf", courts: "court", largest: "kanto" },
   in: { top: "pm", legislature: "ls", army: "army", courts: "court", security: "agencies", largest: "UP" },
+  ch: { top: "council", legislature: "nc", army: "army", courts: "court", largest: "ZH" },
   ca: { top: "pm", legislature: "commons", army: "army", courts: "court", largest: "ON" },
   us: { top: "pres", legislature: "house", army: "mil", courts: "court", largest: "CA" },
   eu: { top: "comm", legislature: "ep", courts: "cjeu", largest: "DE" },

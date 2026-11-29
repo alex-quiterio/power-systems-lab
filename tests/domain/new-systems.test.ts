@@ -183,3 +183,20 @@ describe("Arab League", () => {
     expect(v[0]?.title).toBe("Majority only");
   });
 });
+
+describe("Switzerland", () => {
+  test("seats add up: 200 in the National Council, 46 in the Council of States", () => {
+    const e = SYSTEMS.ch.edges;
+    expect(Math.round(e.filter((x) => x.to === "nc" && x.kind === "mandate").reduce((s, x) => s + x.weight, 0) * 200 / 1.5)).toBe(200);
+    expect(Math.round(e.filter((x) => x.to === "cs" && x.kind === "mandate").reduce((s, x) => s + x.weight, 0) * 46 / 1.5)).toBe(46);
+  });
+
+  test("three captured councillors can't turn the Federal Council; four can", () => {
+    expect(run("ch", ["ddps", "fdfa", "fdf"]).outcome.captured.has("council")).toBe(false);
+    expect(run("ch", ["ddps", "fdfa", "fdf", "fdha"]).outcome.captured.has("council")).toBe(true);
+  });
+
+  test("losing Zurich doesn't block a law", () => {
+    expect(run("ch", ["ZH"]).verdicts[0]?.level).toBe("ok");
+  });
+});
