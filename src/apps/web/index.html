@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="./styles/feedback.css">
 <link rel="stylesheet" href="./styles/lessons.css">
 <link rel="stylesheet" href="./styles/method.css">
+<link rel="stylesheet" href="./styles/learning.css">
 <!-- /build:styles -->
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -61,6 +62,15 @@
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="var(--captured)"/></svg>Captured</span>
     <span><svg width="14" height="14"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--offline)" stroke-width="1.5" stroke-dasharray="2 2"/></svg>Knocked out</span>
 </div>
+
+<section class="learn" aria-labelledby="h-learn" data-view="overview">
+  <div class="section-head">
+    <div class="eyebrow">Start here</div>
+    <h2 id="h-learn">Learn something in ten minutes</h2>
+    <p>Pick a question. Each path takes you across the lab in five steps: you guess first, run the experiment, and see why. At the end you get the insights to keep, and a question to think about.</p>
+  </div>
+  <div class="lp-grid" id="lp-grid"></div>
+</section>
 
 <section class="guide" data-view="overview" aria-label="What's here">
   <div class="guide-grid">
@@ -367,6 +377,9 @@
   <div class="lesson-grid" id="lesson-grid"></div>
   <dialog id="lesson-dialog" class="lesson-dialog" aria-label="Lesson"></dialog>
 </section>
+
+<aside class="lp-dock" id="lp-dock" aria-label="Learning path" hidden></aside>
+<dialog id="lp-insight" class="lesson-dialog lp-insight" aria-label="Your insights"></dialog>
 
 <footer>
   <p><a href="#method">Methods, data, limitations and references</a>. The networks are simplified on purpose: a few dozen nodes stand in for institutions of millions of people, and the weights are my estimates to show each shape's logic, not measurements. Facts come from general knowledge up to mid-2026, with no live sources. Rojava's structures in particular were being folded into the Syrian state through 2025–26.</p>

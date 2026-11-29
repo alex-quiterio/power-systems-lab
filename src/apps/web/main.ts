@@ -9,6 +9,7 @@ import { mountLessons } from "./views/lessons.ts";
 import { go, mountRouter } from "./router.ts";
 import { mountBackdrop } from "./views/backdrop.ts";
 import { renderReferences } from "./views/method.ts";
+import { mountLearning } from "./views/learning.ts";
 
 mountBackdrop();
 renderKinds();
@@ -31,23 +32,24 @@ mountScorecards({
   },
 });
 
-const lessons = mountLessons({
-  openSystem,
-  run(action: LessonAction) {
-    if (action.kind === "strike") {
-      bench.open(action.system, action);
-      go("systems");
-    } else if (action.kind === "path") {
-      pair.openPath(action.path);
-      go("compare");
-    } else if (action.kind === "feedback") {
-      go("feedback");
-      feedback.load(action.system, action.crisis, action.loop);
-    } else {
-      go("drift");
-      drift.load(action.system, action.forces);
-    }
-  },
-});
+/** Sets up a lesson or path experiment on the page that shows it. Paths have already asked their question, so feedback runs play at once. */
+function run(action: LessonAction, autoplay = false) {
+  if (action.kind === "strike") {
+    bench.open(action.system, action);
+    go("systems");
+  } else if (action.kind === "path") {
+    pair.openPath(action.path);
+    go("compare");
+  } else if (action.kind === "feedback") {
+    go("feedback");
+    feedback.load(action.system, action.crisis, action.loop, autoplay);
+  } else {
+    go("drift");
+    drift.load(action.system, action.forces);
+  }
+}
+
+const lessons = mountLessons({ openSystem, run: (action) => run(action) });
+mountLearning({ run: (action) => run(action, true), home: () => go("overview") });
 
 mountRouter();

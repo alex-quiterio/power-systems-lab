@@ -369,14 +369,15 @@ export function mountFeedback(handlers: { openLesson(id: string): void }) {
   render();
 
   return {
-    /** Open a system's loop on a crisis, ready for a guess. */
-    load(key: SystemKey, crisis?: CrisisKey, overrides: Partial<Loop> = {}) {
+    /** Open a system's loop on a crisis, ready for a guess, or playing at once. */
+    load(key: SystemKey, crisis?: CrisisKey, overrides: Partial<Loop> = {}, autoplay = false) {
       session.load(key);
       if (crisis) session.setCrisis(crisis);
       Object.assign(session.loop, overrides);
       session.recompute();
       if (Object.keys(overrides).length) preset.value = "custom";
       newQuestion();
+      if (autoplay) play();
     },
   };
 }

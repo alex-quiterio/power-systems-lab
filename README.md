@@ -5,6 +5,8 @@ North Korea (single apex), China and Vietnam (party-states), Russia (a federatio
 (separated powers), Canada (Westminster federation), Switzerland (a collegial executive and direct democracy), the European Union (pooled sovereignty with two voting rulebooks), the African Union (a consensus union that suspends coup governments), the Arab League (a club whose majority decisions bind only those who vote for them), the UN
 Charter system (sovereign states around a veto-holding core) Rojava (confederated communes), the Zapatistas (rotating indigenous self-government) and the Kurds across four states (a nation with no centre).
 
+The Overview starts with four **learning paths**: questions such as "Is democracy slow, and is that bad?" that walk you through five experiments across the pages. You guess first, run each experiment, see why, and finish with takeaways and a question to keep (copyable as text). Tests check every answer against the models.
+
 The page has eight sections in a top menu, each with its own link (`#overview`, `#systems`, `#compare`, `#scorecard`, `#drift`, `#feedback`, `#lessons`, `#method`):
 
 - **Strike a node** (Systems): capture or knock out any node and watch the damage cascade. Lower
@@ -23,7 +25,7 @@ Live at https://alex-quiterio.github.io/power-systems-lab/, deployed by GitHub A
 ## Layout
 
 ```
-src/domain/          network model, cascade engine, the eighteen systems, grouped, drift and feedback models (no dependencies)
+src/domain/          network model, cascade engine, the eighteen systems, grouped, drift and feedback models, learning paths (no dependencies)
 src/application/     use cases: evaluate a strike, rank weak points, compare, drift and feedback sessions
 src/infrastructure/  browser storage
 src/apps/web/        index.html, views, styles split by concern
