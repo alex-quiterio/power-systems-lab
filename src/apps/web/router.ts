@@ -1,5 +1,5 @@
 /** Hash routes: each page is a set of elements marked data-view="<page> ...". */
-export const VIEWS = ["overview", "systems", "compare", "scorecard", "drift", "lessons", "method"] as const;
+export const VIEWS = ["overview", "systems", "compare", "scorecard", "drift", "feedback", "lessons", "method"] as const;
 export type View = (typeof VIEWS)[number];
 
 const isView = (v: string): v is View => (VIEWS as readonly string[]).includes(v);
@@ -34,7 +34,7 @@ function show(view: View) {
   else window.scrollTo(0, 0);
 }
 
-/** Number keys 1–6 switch pages, unless the viewer is typing or holding a modifier. */
+/** Number keys 1–8 switch pages, unless the viewer is typing or holding a modifier. */
 function onKey(e: KeyboardEvent) {
   if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
   const el = e.target as HTMLElement | null;

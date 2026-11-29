@@ -41,6 +41,22 @@ export const REFERENCES = {
   tsebelis2002: { cite: "Tsebelis 2002", full: "Tsebelis, G. (2002). Veto Players: How Political Institutions Work. Princeton University Press." },
   watts2002: { cite: "Watts 2002", full: "Watts, D. J. (2002). A simple model of global cascades on random networks. PNAS, 99(9), 5766–5771." },
   weingast1995: { cite: "Weingast 1995", full: "Weingast, B. R. (1995). The economic role of political institutions: Market-preserving federalism and economic development. Journal of Law, Economics, and Organization, 11(1), 1–31." },
+  deutsch1963: { cite: "Deutsch 1963", full: "Deutsch, K. W. (1963). The Nerves of Government: Models of Political Communication and Control. Free Press." },
+  forrester1961: { cite: "Forrester 1961", full: "Forrester, J. W. (1961). Industrial Dynamics. MIT Press." },
+  meadows2008: { cite: "Meadows 2008", full: "Meadows, D. H. (2008). Thinking in Systems: A Primer. Chelsea Green." },
+  sen1999: { cite: "Sen 1999", full: "Sen, A. (1999). Development as Freedom. Knopf." },
+  sterman1989: { cite: "Sterman 1989", full: "Sterman, J. D. (1989). Modeling managerial behavior: Misperceptions of feedback in a dynamic decision making experiment. Management Science, 35(3), 321–339." },
+  wiener1948: { cite: "Wiener 1948", full: "Wiener, N. (1948). Cybernetics: Or Control and Communication in the Animal and the Machine. MIT Press." },
+  wintrobe1998: { cite: "Wintrobe 1998", full: "Wintrobe, R. (1998). The Political Economy of Dictatorship. Cambridge University Press." },
+  ashby1956: { cite: "Ashby 1956", full: "Ashby, W. R. (1956). An Introduction to Cybernetics. Chapman & Hall." },
+  bagehot1873: { cite: "Bagehot 1873", full: "Bagehot, W. (1873). Lombard Street: A Description of the Money Market. Henry S. King." },
+  beer1972: { cite: "Beer 1972", full: "Beer, S. (1972). Brain of the Firm. Allen Lane." },
+  diamond1983: { cite: "Diamond & Dybvig 1983", full: "Diamond, D. W. & Dybvig, P. H. (1983). Bank runs, deposit insurance, and liquidity. Journal of Political Economy, 91(3), 401–419." },
+  friedman1961: { cite: "Friedman 1961", full: "Friedman, M. (1961). The lag in effect of monetary policy. Journal of Political Economy, 69(5), 447–466." },
+  hayek1945: { cite: "Hayek 1945", full: "Hayek, F. A. (1945). The use of knowledge in society. American Economic Review, 35(4), 519–530." },
+  higgs1987: { cite: "Higgs 1987", full: "Higgs, R. (1987). Crisis and Leviathan: Critical Episodes in the Growth of American Government. Oxford University Press." },
+  lee1997: { cite: "Lee, Padmanabhan & Whang 1997", full: "Lee, H. L., Padmanabhan, V. & Whang, S. (1997). Information distortion in a supply chain: The bullwhip effect. Management Science, 43(4), 546–558." },
+  scott1998: { cite: "Scott 1998", full: "Scott, J. C. (1998). Seeing Like a State. Yale University Press." },
 } as const;
 
 export type RefKey = keyof typeof REFERENCES;

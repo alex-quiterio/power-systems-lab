@@ -1,11 +1,13 @@
 import type { SystemKey } from "@domain/network";
 import type { Forces } from "@domain/drift";
+import type { CrisisKey, Loop } from "@domain/feedback";
 import type { RefKey } from "./references.ts";
 
 export type LessonAction =
   | { kind: "strike"; label: string; system: SystemKey; captured?: string[]; offline?: string[]; norm?: number; informal?: boolean }
   | { kind: "path"; label: string; path: string }
-  | { kind: "drift"; label: string; system: SystemKey; forces?: Partial<Forces> };
+  | { kind: "drift"; label: string; system: SystemKey; forces?: Partial<Forces> }
+  | { kind: "feedback"; label: string; system: SystemKey; crisis?: CrisisKey; loop?: Partial<Loop> };
 
 export interface Lesson {
   id: string;
@@ -399,6 +401,108 @@ export const LESSONS: Lesson[] = [
       { kind: "path", label: "Compare North Korea and Switzerland", path: "seven" },
     ],
     refs: ["lijphart1999", "tsebelis2002"],
+  },
+  {
+    id: "delay",
+    title: "Late news makes late decisions, twice",
+    summary: "A centre that steers by old reports acts too late, then keeps acting after the problem is gone.",
+    detail: [
+      "Every system steers by feedback. Norbert Wiener called this the core of control, and Karl Deutsch applied it to governments: a state is a set of channels that carry news to whoever decides, and orders back out. Each channel adds a delay. Reports climb through layers of officials, and decisions wait for courts, chambers or partners to approve them.",
+      "Delay does damage in two ways. First the centre acts late, because it hasn't heard yet. Then it acts too much and too long, because it is still reacting to news of a shortage that its own orders, already on their way, will fix. Jay Forrester found the same swings in supply chains, and John Sterman's beer game shows people produce them even when they know the rules.",
+      "The next five lessons take the loop apart: news that fear filters, reactions too strong for the delay, the slowness of stopping, the short loop of local action, and crises faster than any loop.",
+      "The limits: the model has one problem, one centre and fixed delays. Real governments use several channels at once, learn from the last crisis, and can change their own wiring.",
+    ],
+    systems: ["nk", "cn", "us", "rj"],
+    actions: [
+      { kind: "feedback", label: "Play a drought in North Korea", system: "nk", crisis: "drought" },
+      { kind: "feedback", label: "Play a drought in the United States", system: "us", crisis: "drought" },
+      { kind: "feedback", label: "Play a bank run in the EU", system: "eu", crisis: "panic" },
+    ],
+    refs: ["wiener1948", "deutsch1963", "forrester1961", "sterman1989"],
+  },
+  {
+    id: "filter",
+    title: "Fear filters the news",
+    summary: "Where bad news is punished, every layer softens it, and the centre learns too little, too late.",
+    detail: [
+      "Ronald Wintrobe called it the dictator's dilemma: the more people fear the ruler, the less they tell the ruler. Officials who report a failure risk being blamed for it, so each layer passes up a slightly better picture than it received. Stack six such layers and the centre hears a fraction of the truth.",
+      "After the Chernobyl explosion on 26 April 1986, early reports to Moscow said the reactor was intact. The Soviet government told the world only after a Swedish nuclear plant detected the radiation two days later. In China's Great Leap Forward, inflated harvest reports kept grain being taken from provinces that were already starving.",
+      "The model holds a surprise. Give North Korea's preset honest reports and the centre hears the full problem at once, but its strong reaction now overshoots it by almost double. Filtering was hiding the problem and damping the swing at the same time. Fixing the news means calming the reaction too.",
+    ],
+    systems: ["nk", "cn", "ru"],
+    actions: [
+      { kind: "feedback", label: "North Korea in a drought", system: "nk", crisis: "drought" },
+      { kind: "feedback", label: "Same, with honest reports", system: "nk", crisis: "drought", loop: { filtering: 0 } },
+      { kind: "feedback", label: "Honest reports and a calmer reaction", system: "nk", crisis: "drought", loop: { filtering: 0, gain: 35 } },
+    ],
+    refs: ["wintrobe1998", "sen1999", "scott1998"],
+  },
+  {
+    id: "overshoot",
+    title: "Strong reactions need short loops",
+    summary: "React hard on old news and you swing past the target. The longer the delay, the gentler the hand must be.",
+    detail: [
+      "Milton Friedman compared central bankers to a fool in the shower. The water responds slowly, so he turns the tap to hot, gets scalded, turns it to cold, and freezes. The tap is fine. The delay between turning it and feeling the result is the problem.",
+      "Jay Forrester found the same swings in factories: small changes in what shops sell become large swings in what factories order, because every link reacts to old information. Procter & Gamble saw orders for nappies swing far more than the number of babies did. In John Sterman's beer game, people who know all the rules still produce these swings.",
+      "In the model, the US preset hears about a drought within 3 months, but five approval points hold the response back. When orders land, the centre is still reacting to old reports, so it overshoots and never quite settles. A weaker reaction steadies it but makes it slow. Cutting the approval points to one fixes both.",
+    ],
+    systems: ["us", "eu", "ir"],
+    actions: [
+      { kind: "feedback", label: "The US in a drought", system: "us", crisis: "drought" },
+      { kind: "feedback", label: "Same, with a gentler reaction", system: "us", crisis: "drought", loop: { gain: 20 } },
+      { kind: "feedback", label: "Same, with one approval point", system: "us", crisis: "drought", loop: { vetoes: 1 } },
+    ],
+    refs: ["friedman1961", "forrester1961", "lee1997", "sterman1989"],
+  },
+  {
+    id: "stopping",
+    title: "Stopping is a decision too",
+    summary: "The news that a crisis is over travels as slowly as the news that it began, so crisis measures outlive crises.",
+    detail: [
+      "Ending a response needs the same loop as starting one: someone has to notice the problem is gone, report it up, and get the change approved. Every delay that made the response late also makes it late to stop. Meanwhile the response has built offices, budgets and people whose job depends on it.",
+      "The US National Emergencies Act of 1976 lets a President declare an emergency that Congress can end. In practice emergencies pile up: the one declared over Iran in November 1979 has been renewed every year since. Robert Higgs called this the ratchet: crises enlarge government, and it rarely shrinks back all the way. Sunset clauses that end a measure unless it is renewed are one answer.",
+      "In the model, watch the months after the crisis eases. The US preset never settles, the EU preset takes over two years, and the same US design with one approval point lets go within a year.",
+    ],
+    systems: ["us", "eu", "ir"],
+    actions: [
+      { kind: "feedback", label: "The EU in a drought: watch the end", system: "eu", crisis: "drought" },
+      { kind: "feedback", label: "The US in a drought", system: "us", crisis: "drought" },
+      { kind: "feedback", label: "The US with one approval point", system: "us", crisis: "drought", loop: { vetoes: 1 } },
+    ],
+    refs: ["higgs1987", "meadows2008"],
+  },
+  {
+    id: "edges",
+    title: "Let the edges act",
+    summary: "People who see a problem first-hand can act on it in weeks. The shortest feedback loop skips the centre altogether.",
+    detail: [
+      "Friedrich Hayek argued that the knowledge needed to run a society is spread among millions of people in particular places, and can't be gathered at the centre in time to use it. W. Ross Ashby's law of requisite variety says a controller must be able to respond in as many ways as the thing it controls can go wrong. A single centre rarely can.",
+      "Stafford Beer's Viable System Model, which he tried out in Chile's Project Cybersyn from 1971 to 1973, gives each operating unit as much autonomy as possible. The centre only steps in when units can't solve something themselves. Elinor Ostrom found the same pattern in commons that last: rules made and enforced by the people who use them.",
+      "In the model, Switzerland's cantons meet about half of an epidemic's need on their own, before Bern has to act. Take that local discretion away and the same federal design takes half again as long, and the epidemic grows. The limit: local units can't print money, so in a bank run they barely help.",
+    ],
+    systems: ["ch", "zp", "rj"],
+    actions: [
+      { kind: "feedback", label: "Switzerland in an epidemic", system: "ch", crisis: "epidemic" },
+      { kind: "feedback", label: "Same, with no local discretion", system: "ch", crisis: "epidemic", loop: { local: 0 } },
+      { kind: "feedback", label: "The Zapatistas in a bank run", system: "zp", crisis: "panic" },
+    ],
+    refs: ["hayek1945", "ashby1956", "beer1972", "ostrom2010"],
+  },
+  {
+    id: "outrun",
+    title: "Some crises outrun every loop",
+    summary: "When a crisis is faster than the loop, the only fix is to build a fast loop before it starts.",
+    detail: [
+      "A bank run is over in days or weeks. Depositors who fear a bank will fail pull their money out, which makes it fail. Diamond and Dybvig showed this can happen to a healthy bank. Walter Bagehot's rule from 1873 is that a central bank should lend freely to solvent banks in a panic. It works only if the central bank can act before the panic finishes.",
+      "So systems hand this job, in advance, to a body with a short loop: one layer, few approval points, and permission to act hard. In July 2012, while eurozone governments that needed unanimity were still negotiating, the president of the European Central Bank said it would do 'whatever it takes' to save the euro. Bond markets calmed before it had bought a single bond.",
+      "In the model, the EU preset meets a bank run after the run is nearly over, then keeps lending for years. Give it a central bank (one layer, no approval points, a strong reaction) and it meets the need in five months and stops in time. Local discretion can't help much here: the Zapatistas, with the shortest local loops in the lab, are late too.",
+    ],
+    systems: ["eu", "zp", "us"],
+    actions: [
+      { kind: "feedback", label: "The EU in a bank run", system: "eu", crisis: "panic" },
+      { kind: "feedback", label: "Same, with a central bank", system: "eu", crisis: "panic", loop: { layers: 1, vetoes: 0, gain: 90 } },
+    ],
+    refs: ["bagehot1873", "diamond1983"],
   },
   {
     id: "pressure",

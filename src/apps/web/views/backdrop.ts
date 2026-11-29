@@ -58,6 +58,8 @@ export function mountBackdrop() {
       d.x = Math.min(d.x, w);
       d.y = Math.min(d.y, h);
     }
+    // A smaller window means fewer dots: drop pulses that ran between dots that no longer exist.
+    for (let k = pulses.length - 1; k >= 0; k--) if (pulses[k]!.a >= count || pulses[k]!.b >= count) pulses.splice(k, 1);
     if (reduce.matches) draw();
   }
 

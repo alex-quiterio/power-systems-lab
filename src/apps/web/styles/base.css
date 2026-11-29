@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 body{background:radial-gradient(1200px 700px at 8% -10%, var(--glow-a), transparent 60%) fixed,radial-gradient(900px 600px at 105% 20%, var(--glow-b), transparent 60%) fixed,radial-gradient(800px 600px at 50% 120%, var(--glow-c), transparent 60%) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
-.wrap{max-width:1180px;margin:0 auto}
+.wrap{max-width:1440px;margin:0 auto}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
 h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;line-height:1.02}
 h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:800}

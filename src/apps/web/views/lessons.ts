@@ -66,4 +66,6 @@ export function mountLessons(handlers: LessonHandlers) {
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) dialog.close();
   });
+
+  return { open };
 }

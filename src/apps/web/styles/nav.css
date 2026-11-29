@@ -1,6 +1,6 @@
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)))}
-.topnav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;padding-block:10px;padding-inline:max(16px, env(safe-area-inset-left,0px));flex-wrap:wrap}
+.topnav-inner{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;padding-block:10px;padding-inline:max(16px, env(safe-area-inset-left,0px));flex-wrap:wrap}
 .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand .logo{flex:none}
 .topnav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
