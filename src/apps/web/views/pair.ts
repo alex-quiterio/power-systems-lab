@@ -80,7 +80,7 @@ export function mountPair() {
   byId<HTMLInputElement>("pair-norm").addEventListener("input", (e) => {
     const v = (e.target as HTMLInputElement).value;
     state.norm = Number(v) / 100;
-    byId("pair-norm-out").textContent = `${v}%`;
+    byId("pair-norm-out").textContent = `λ = ${(Number(v) / 100).toFixed(2)}`;
     render();
   });
 

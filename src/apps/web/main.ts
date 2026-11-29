@@ -7,9 +7,11 @@ import { mountPair } from "./views/pair.ts";
 import { mountLessons } from "./views/lessons.ts";
 import { go, mountRouter } from "./router.ts";
 import { mountBackdrop } from "./views/backdrop.ts";
+import { renderReferences } from "./views/method.ts";
 
 mountBackdrop();
 renderKinds();
+renderReferences();
 const bench = mountBench();
 const pair = mountPair();
 const drift = mountDrift();

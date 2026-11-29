@@ -1,4 +1,4 @@
-import { LESSONS, SYSTEMS, type LessonAction, type SystemKey } from "@domain";
+import { LESSONS, REFERENCES, SYSTEMS, type LessonAction, type SystemKey } from "@domain";
 import { byId, escapeHtml } from "../dom.ts";
 
 export interface LessonHandlers {
@@ -15,6 +15,7 @@ export function mountLessons(handlers: LessonHandlers) {
       <span class="num">${String(i + 1).padStart(2, "0")}</span>
       <b>${escapeHtml(l.title)}</b>
       <span class="sum">${escapeHtml(l.summary)}</span>
+      <span class="cites">${l.refs.map((r) => escapeHtml(REFERENCES[r].cite)).join("; ")}</span>
       <span class="more">Read more</span>
     </button>`,
   ).join("");
@@ -27,6 +28,8 @@ export function mountLessons(handlers: LessonHandlers) {
       <h2>${escapeHtml(l.title)}</h2>
       <p class="lead-in">${escapeHtml(l.summary)}</p>
       ${l.detail.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+      <div class="eyebrow">In the literature</div>
+      <ul class="lesson-refs">${l.refs.map((r) => `<li>${escapeHtml(REFERENCES[r].full)}</li>`).join("")}</ul>
       <div class="eyebrow">Try it</div>
       <div class="lesson-actions">${l.actions.map((a, i) => `<button type="button" class="btn primary" data-action="${i}">${escapeHtml(a.label)}</button>`).join("")}</div>
       <div class="eyebrow">Systems</div>

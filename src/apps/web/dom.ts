@@ -16,3 +16,10 @@ export function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<
 export const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c] ?? c);
 
 export const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** A 0–100 slider value shown as a 0–1 model parameter with a plain-word level. */
+export function paramText(v: number): { value: string; level: string } {
+  const x = v / 100;
+  const level = x < 0.2 ? "very low" : x < 0.4 ? "low" : x < 0.6 ? "moderate" : x < 0.8 ? "high" : "very high";
+  return { value: x.toFixed(2), level };
+}

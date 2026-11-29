@@ -81,7 +81,7 @@ export function mountBench() {
   byId<HTMLInputElement>("norm").addEventListener("input", (e) => {
     const v = (e.target as HTMLInputElement).value;
     state.norm = Number(v) / 100;
-    byId("norm-out").textContent = `${v}%`;
+    byId("norm-out").textContent = `λ = ${(Number(v) / 100).toFixed(2)}`;
     render();
   });
   informalBox.addEventListener("change", () => {
@@ -160,7 +160,7 @@ export function mountBench() {
       state.norm = strike.norm ?? 1;
       const n = byId<HTMLInputElement>("norm");
       n.value = String(Math.round(state.norm * 100));
-      byId("norm-out").textContent = `${n.value}%`;
+      byId("norm-out").textContent = `λ = ${(Number(n.value) / 100).toFixed(2)}`;
       strike.captured?.forEach((id) => state.captured.add(id));
       strike.offline?.forEach((id) => state.offline.add(id));
       render({ animate: true });

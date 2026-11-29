@@ -1,12 +1,14 @@
 /** Hash routes: each page is a set of elements marked data-view="<page> ...". */
-export const VIEWS = ["overview", "systems", "compare", "scorecard", "drift", "lessons"] as const;
+export const VIEWS = ["overview", "systems", "compare", "scorecard", "drift", "lessons", "method"] as const;
 export type View = (typeof VIEWS)[number];
 
 const isView = (v: string): v is View => (VIEWS as readonly string[]).includes(v);
 
 export function currentView(): View {
   const h = location.hash.slice(1);
-  return isView(h) ? h : "overview";
+  if (isView(h)) return h;
+  if (h.startsWith("m-")) return "method";
+  return "overview";
 }
 
 export function go(view: View) {
@@ -21,12 +23,15 @@ function show(view: View) {
   document.querySelectorAll<HTMLAnchorElement>("[data-view-link]").forEach((a) => {
     if (a.dataset.viewLink === view) {
       a.setAttribute("aria-current", "page");
-      a.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const bar = a.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2);
     } else a.removeAttribute("aria-current");
   });
   const title = document.querySelector<HTMLAnchorElement>(`[data-view-link="${view}"]`)?.textContent;
   document.title = view === "overview" ? "Power Systems Lab" : `${title} · Power Systems Lab`;
-  window.scrollTo(0, 0);
+  const anchor = location.hash.slice(1);
+  if (anchor.startsWith("m-")) document.getElementById(anchor)?.scrollIntoView();
+  else window.scrollTo(0, 0);
 }
 
 /** Number keys 1–6 switch pages, unless the viewer is typing or holding a modifier. */

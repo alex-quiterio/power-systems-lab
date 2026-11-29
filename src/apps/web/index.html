@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="./styles/scorecards.css">
 <link rel="stylesheet" href="./styles/drift.css">
 <link rel="stylesheet" href="./styles/lessons.css">
+<link rel="stylesheet" href="./styles/method.css">
 <!-- /build:styles -->
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -40,6 +41,7 @@
       <a href="#scorecard" data-view-link="scorecard" aria-keyshortcuts="4"><kbd>4</kbd>Scorecard</a>
       <a href="#drift" data-view-link="drift" aria-keyshortcuts="5"><kbd>5</kbd>Drift</a>
       <a href="#lessons" data-view-link="lessons" aria-keyshortcuts="6"><kbd>6</kbd>Lessons</a>
+      <a href="#method" data-view-link="method" aria-keyshortcuts="7"><kbd>7</kbd>Method</a>
     </div>
   </div>
 </nav>
@@ -64,9 +66,10 @@
     <a class="guide-card" href="#compare"><b>Compare</b><span>Apply the same strike to two systems side by side, with insights.</span></a>
     <a class="guide-card" href="#scorecard"><b>Scorecard</b><span>One card per system: its weak points, scores and drift.</span></a>
     <a class="guide-card" href="#drift"><b>Drift</b><span>Watch power concentrate or spread over centuries.</span></a>
-    <a class="guide-card" href="#lessons"><b>Lessons</b><span>What carries across systems.</span></a>
+    <a class="guide-card" href="#lessons"><b>Lessons</b><span>What carries across systems, with the literature behind each.</span></a>
+    <a class="guide-card" href="#method"><b>Method</b><span>Formal model, coding, data, limitations and references.</span></a>
   </div>
-  <p class="note keys-hint">Tip: press 1 to 6 to jump between pages.</p>
+  <p class="note keys-hint">Tip: press 1 to 7 to jump between pages.</p>
 </section>
 
 <section id="kinds" aria-labelledby="h-kinds" data-view="overview">
@@ -96,7 +99,7 @@
       <button type="button" data-mode="capture" aria-pressed="true" id="mode-capture">Capture</button>
       <button type="button" data-mode="knockout" aria-pressed="false" id="mode-knockout">Knock out</button>
     </div>
-    <label class="ctrl" for="norm">Checks actually used <input type="range" id="norm" min="0" max="100" value="100"><output id="norm-out">100%</output></label>
+    <label class="ctrl" for="norm"><abbr title="Norm compliance λ: the share of checks and mandates actually exercised (see Method §2)">Checks actually used (λ)</abbr> <input type="range" id="norm" min="0" max="100" value="100"><output id="norm-out" class="param">λ = 1.00</output></label>
     <label class="toggle" for="informal"><input type="checkbox" id="informal"> Show informal power</label>
     <label class="toggle flow" for="flow"><input type="checkbox" id="flow"> Animate flow</label>
     <button type="button" class="btn" id="reset">Reset</button>
@@ -141,7 +144,7 @@
     <label class="ctrl" for="pair-a">Left <select id="pair-a"></select></label>
     <button type="button" class="btn" id="pair-swap" aria-label="Swap the two systems">⇄</button>
     <label class="ctrl" for="pair-b">Right <select id="pair-b"></select></label>
-    <label class="ctrl" for="pair-norm">Checks actually used <input type="range" id="pair-norm" min="0" max="100" value="100"><output id="pair-norm-out">100%</output></label>
+    <label class="ctrl" for="pair-norm"><abbr title="Norm compliance λ (see Method §2)">Checks actually used (λ)</abbr> <input type="range" id="pair-norm" min="0" max="100" value="100"><output id="pair-norm-out" class="param">λ = 1.00</output></label>
   </div>
   <div class="scenarios" id="scenarios" role="group" aria-label="Strike to apply to both"></div>
   <div class="pair">
@@ -166,7 +169,7 @@
   <div class="section-head">
     <div class="eyebrow">All systems</div>
     <h2 id="h-compare">Scorecard</h2>
-    <p>One card per system. The numbers are measured on the models, with every check in use. The 1–5 dots are judgment calls: argue with them. Open a card on the Systems page or compare it with another.</p>
+    <p>One card per system. The numbers are measured on the models, with every check in use. The 1–5 dots are coded judgments by a single coder, not validated measures (see Method §7). Open a card on the Systems page or compare it with another.</p>
   </div>
   <div class="score-controls"><label class="ctrl" for="score-sort">Sort by <select id="score-sort"></select></label></div>
   <div id="scorecards"></div>
@@ -176,20 +179,20 @@
   <div class="section-head">
     <div class="eyebrow">Experiment</div>
     <h2 id="h-drift">Drift over time</h2>
-    <p>Systems aren't static. Power that is gained makes the next gain easier, checks wear down when concentrated power goes after them, and people stop taking part when they feel they can't change anything. Forty actors share power. Set the forces and watch where it settles. This is a toy model for building intuition, not a forecast.</p>
+    <p>Systems aren't static. Power that is gained makes the next gain easier, checks wear down when concentrated power goes after them, and people stop taking part when they feel they can't change anything. Forty actors share power. Set the forces and watch where it settles. This is a stylised model for building intuition, not a forecast. Its equations are on the Method page (§6).</p>
   </div>
   <div class="lab">
     <div class="card knobs">
-      <div class="knob"><span class="eyebrow">Start from</span><div class="presets" id="presets"></div></div>
-      <div class="knob"><div class="row"><label for="k-a">Power begets power</label><output id="o-a"></output></div><input type="range" id="k-a" min="0" max="100"><small>How much existing power helps win more: money, patronage, control of media.</small></div>
-      <div class="knob"><div class="row"><label for="k-b">Strength of checks</label><output id="o-b"></output></div><input type="range" id="k-b" min="0" max="100"><small>Term limits, courts, recall, a free press. They pull power back toward the middle, and erode when someone grows big enough to attack them.</small></div>
-      <div class="knob"><div class="row"><label for="k-q">Participation</label><output id="o-q"></output></div><input type="range" id="k-q" min="0" max="100"><small>How many people show up. It powers the checks and rebuilds them, and it drains as power concentrates.</small></div>
-      <div class="knob"><div class="row"><label for="k-t">External threat</label><output id="o-t"></output></div><input type="range" id="k-t" min="0" max="100"><small>War, emergency, siege. Rallies power to whoever is already strongest.</small></div>
+      <div class="knob preset-knob"><label class="eyebrow" for="preset">Start from</label><select id="preset"></select></div>
+      <div class="knob" title="How much existing power helps win more: money, patronage, control of media."><label for="k-a">Power begets power</label><div class="slider-row"><input type="range" id="k-a" min="0" max="100"><output id="o-a" class="param"></output></div><small><span id="lv-a" class="lvl"></span> · money, patronage, media</small></div>
+      <div class="knob" title="Term limits, courts, recall, a free press. They pull power back toward the middle, and erode when someone grows big enough to attack them."><label for="k-b">Strength of checks</label><div class="slider-row"><input type="range" id="k-b" min="0" max="100"><output id="o-b" class="param"></output></div><small><span id="lv-b" class="lvl"></span> · courts, term limits, press</small></div>
+      <div class="knob" title="How many people show up. It powers the checks and rebuilds them, and it drains as power concentrates."><label for="k-q">Participation</label><div class="slider-row"><input type="range" id="k-q" min="0" max="100"><output id="o-q" class="param"></output></div><small><span id="lv-q" class="lvl"></span> · powers and rebuilds checks</small></div>
+      <div class="knob" title="War, emergency, siege. Rallies power to whoever is already strongest."><label for="k-t">External threat</label><div class="slider-row"><input type="range" id="k-t" min="0" max="100"><output id="o-t" class="param"></output></div><small><span id="lv-t" class="lvl"></span> · rallies to the strongest</small></div>
       <div class="runrow"><button type="button" class="btn primary" id="run">Run</button><button type="button" class="btn" id="step">+50 years</button><button type="button" class="btn" id="restart">Restart</button></div>
     </div>
     <div class="chartcard">
       <div class="status-line"><span class="eyebrow">Now</span><b id="d-state">Plural</b><span id="d-detail" class="note"></span></div>
-      <svg id="drift" viewBox="0 0 640 300" role="img" aria-label="Line chart of concentration, checks and participation over time"></svg>
+      <svg id="drift-chart" viewBox="0 0 640 300" role="img" aria-label="Line chart of concentration, checks and participation over time"></svg>
       <div class="series">
         <span><i style="background:var(--captured)"></i>Concentration of power</span>
         <span><i style="background:var(--check)"></i>Strength of checks</span>
@@ -200,6 +203,88 @@
   </div>
 </section>
 
+<section id="method-page" class="method" aria-labelledby="h-method" data-view="method">
+  <div class="section-head">
+    <div class="eyebrow">Methods</div>
+    <h2 id="h-method">Model specification, coding and limitations</h2>
+    <p>This page states the models formally so their assumptions can be inspected and criticised. The lab is a pedagogical, mechanism-oriented simulation. Its parameters are hand-coded rather than estimated, and its outputs illustrate the structural logic of each system rather than predict outcomes.</p>
+  </div>
+
+  <nav class="method-toc" aria-label="On this page">
+    <a href="#m-network">1 Representation</a><a href="#m-cascade">2 Capture cascade</a><a href="#m-function">3 Functionality</a><a href="#m-decide">4 Decision rules</a><a href="#m-rank">5 Vulnerability</a><a href="#m-drift">6 Drift model</a><a href="#m-coding">7 Coded judgments</a><a href="#m-data">8 Data</a><a href="#m-limits">9 Limitations</a><a href="#m-refs">10 References</a>
+  </nav>
+
+  <article class="method-body">
+    <h3 id="m-network">1. Representation</h3>
+    <p>Each system is a directed, weighted multigraph <var>G</var> = (<var>V</var>, <var>E</var>). Nodes are institutions, offices, organised groups or territorial units. Each edge <var>e</var> = (<var>u</var>, <var>v</var>) carries a type <var>τ</var>(<var>e</var>) ∈ {command, mandate, check} and a weight <var>w</var><sub>e</sub> ∈ (0, 1].</p>
+    <ul>
+      <li><b>Command</b>: <var>u</var> can direct <var>v</var> (hierarchical authority, appointment with dismissal, coercive control).</li>
+      <li><b>Mandate</b>: <var>v</var> derives authority from <var>u</var> (election, delegation, appointment without control over conduct).</li>
+      <li><b>Check</b>: <var>u</var> can block, review or sanction <var>v</var> (veto, judicial review, impeachment, oversight).</li>
+    </ul>
+    <p>Each node has an independence <var>ρ</var><sub>v</sub> ∈ [0, 1] (e.g. tenure security, professional norms, own resources), an autonomy flag <var>a</var><sub>v</sub> (it can act without any incoming authority, e.g. an electorate or a sovereign state), and may belong to a decision core <var>C</var> ⊆ <var>V</var>. Edges flagged <i>informal</i> represent power outside the formal constitution (Helmke &amp; Levitsky 2004) and enter the model only when that layer is switched on. Territorial units are weighted by population or seat allocation where the constitutional rule depends on it.</p>
+
+    <h3 id="m-cascade">2. Capture as a weighted threshold cascade</h3>
+    <p>A strike specifies a seed set of captured nodes <var>K</var><sub>0</sub> and of removed nodes <var>O</var>. A captured node keeps operating but for a principal other than the system's; a removed node ceases to operate. For each healthy node <var>v</var> ∉ <var>K</var><sub>t</sub> ∪ <var>O</var>, define pressure and defence:</p>
+    <div class="eq">P<sub>v</sub>(t) = Σ<sub>e=(u,v): τ=command, u∈K<sub>t</sub></sub> w<sub>e</sub></div>
+    <div class="eq">D<sub>v</sub>(t) = ρ<sub>v</sub> + Σ<sub>e=(u,v): τ=command, u∉K<sub>t</sub>∪O</sub> w<sub>e</sub> + λ · Σ<sub>e=(u,v): τ∈{mandate, check}, u∉K<sub>t</sub>∪O</sub> w<sub>e</sub></div>
+    <div class="eq">v ∈ K<sub>t+1</sub> ⇔ P<sub>v</sub>(t) &gt; D<sub>v</sub>(t)</div>
+    <p>The process is monotone in <var>K</var> and reaches a fixed point within |<var>V</var>| rounds. The parameter <var>λ</var> ∈ [0, 1], shown as “Checks actually used”, scales how far mandates and checks are actually exercised. It is a reduced-form stand-in for norm compliance and institutional forbearance (Levitsky &amp; Ziblatt 2018). The rule is a weighted, type-specific variant of threshold models of diffusion (Granovetter 1978; Watts 2002). The difference is that thresholds are absolute rather than fractional, and that healthy commanding nodes and exercised checks raise resistance.</p>
+
+    <h3 id="m-function">3. Functionality</h3>
+    <p>A node is <i>working</i> if it is healthy and reachable from a healthy autonomous node along command or mandate edges through healthy nodes:</p>
+    <div class="eq">W = closure( {v : a<sub>v</sub> ∧ v ∉ K ∪ O} ) along τ ∈ {command, mandate}, excluding K ∪ O</div>
+    <p>Healthy but unreachable nodes are <i>stalled</i>: they exist but receive no authority. The reported share is |<var>W</var>| / |<var>V</var>|. Every system is required, and tested, to satisfy |<var>W</var>| = |<var>V</var>| before any strike.</p>
+
+    <h3 id="m-decide">4. Decision rules</h3>
+    <p>Each system has a decision function mapping node states to verdicts on its principal decisions. Where possible these encode the actual constitutional threshold, for example:</p>
+    <ul>
+      <li>United States: legislation requires ≥ 218 of 435 House seats and ≥ 51 senators from healthy states; a veto override requires 290 and 67; ratifying an amendment requires 38 of 50 states.</li>
+      <li>European Union: qualified majority requires ≥ 15 of 27 states representing ≥ 65% of the population; unanimity areas require all 27.</li>
+      <li>Canada: the general amending formula requires 7 provinces holding ≥ 50% of the provinces' population. India: federal amendments require ratification by half the states.</li>
+      <li>UN Security Council: binding action requires all five permanent members healthy and 9 of 15 votes.</li>
+    </ul>
+    <p>Captured members are assumed to vote against; removed members do not vote. Verdicts are three-valued (working, degraded, blocked).</p>
+
+    <h3 id="m-rank">5. Vulnerability ranking</h3>
+    <p>“Rank them” performs single-node sensitivity analysis: each node is captured (or removed) alone and the outcome scored as</p>
+    <div class="eq">score(v) = (1 − |W<sub>v</sub>| / |V|) + 0.3 · 𝟙[principal decision lost]</div>
+    <p>This is analogous to targeted-attack robustness in network science (Albert, Jeong &amp; Barabási 2000), with the addition of an institutional decision criterion. The Scorecard reports the maximum and mean of the first term and the count of nodes whose capture alone blocks the principal decision, a crude operationalisation of veto players (Tsebelis 2002).</p>
+
+    <h3 id="m-drift">6. Drift model</h3>
+    <p>The drift experiment is a separate, non-network model of <var>N</var> = 40 actors with power shares <var>p</var><sub>i</sub> (Σ<var>p</var><sub>i</sub> = 1), a checks level <var>b</var> and a participation level <var>q</var>. With rate <var>η</var> = 0.05, accumulation exponent <var>γ</var> = 1.5, and parameters <var>α</var> (accumulation), <var>b</var><sub>0</sub> (baseline checks), <var>q</var><sub>0</sub> (baseline participation) and <var>θ</var> (external threat), each step applies:</p>
+    <div class="eq">p<sub>i</sub> ← p<sub>i</sub> + η α ( p<sub>i</sub><sup>γ</sup> / Σ<sub>j</sub> p<sub>j</sub><sup>γ</sup> − p<sub>i</sub> )</div>
+    <div class="eq">p<sub>i</sub> ← p<sub>i</sub> + 2.2 η b (0.3 + 0.7 q) ( 1/N − p<sub>i</sub> )</div>
+    <div class="eq">p<sub>i</sub> ← p<sub>i</sub> + 0.12 η θ ( 𝟙[i = argmax<sub>j</sub> p<sub>j</sub>] − p<sub>i</sub> )</div>
+    <div class="eq">b ← b + η [ 0.5 q (b<sub>0</sub> − b) − 1.5 max(0, C − 0.2) b + 0.02 (1 − b) q ]</div>
+    <div class="eq">q ← q + η [ 0.25 (q<sub>0</sub> − q) − 0.6 C q ]</div>
+    <p>Shares are renormalised after each step, and with probability 0.08 a random actor's share is multiplied by (1 + 0.8<var>U</var>), <var>U</var> ~ Uniform(0, 1). Concentration is the normalised Herfindahl index, and the effective number of power holders follows Laakso &amp; Taagepera (1979):</p>
+    <div class="eq">H = Σ<sub>i</sub> p<sub>i</sub><sup>2</sup>,  C = (H − 1/N) / (1 − 1/N),  N<sub>eff</sub> = 1/H</div>
+    <p>The terms encode cumulative advantage (Merton 1968; Barabási &amp; Albert 1999), redistribution through checks, rally effects under threat (Lasswell 1941), and the erosion of checks and participation by concentrated power, a formal caricature of the iron law of oligarchy (Michels 1911). With <var>γ</var> &gt; 1 and feedback through <var>b</var> and <var>q</var>, the system has an absorbing high-concentration regime. Regime bands (diffuse &lt; 0.02 ≤ plural &lt; 0.2 ≤ concentrating &lt; 0.5 ≤ captured) are conventions, not estimates. Runs use a fixed seed (mulberry32) and are reproducible.</p>
+
+    <h3 id="m-coding">7. Coded judgments</h3>
+    <p>The five 1–5 scores on the Scorecard (decision speed, error correction, inclusion, capacity to act at scale, resistance to outside pressure) are ordinal judgments by a single coder, the model's author. They are informed by the comparative literature but not derived from a codebook, not tested for inter-coder reliability, and not calibrated against established measures. For research use, replace them with indicators such as V-Dem's indices (Coppedge et al.) or the regime typology of Geddes, Wright &amp; Frantz (2018). Edge weights and independence values are coded the same way.</p>
+
+    <h3 id="m-data">8. Data</h3>
+    <p>Population figures come from the latest available censuses or official estimates, rounded: US 2020 census and apportionment; India 2011 census; China 2020 census; Iran 2016 census; Myanmar 2014 census; North Korea 2008 census; Russia 2021 census; Japan, the EU and the Arab League recent official estimates. Seat allocations: US House 2020 apportionment, Canadian House of Commons 2023 redistribution, Lok Sabha and Rajya Sabha, European Parliament 2024. Institutional facts reflect the author's knowledge up to mid-2026 and have not been checked against live sources. Fast-moving cases (Myanmar, Syria and Rojava, the Sahel) are the least reliable.</p>
+
+    <h3 id="m-limits">9. Limitations</h3>
+    <ul>
+      <li><b>Static topology.</b> Strikes change node states, not the network; real actors rewire, purge and create institutions in response.</li>
+      <li><b>No strategic behaviour.</b> Capture spreads mechanically; there is no anticipation, bargaining or coordination (compare selectorate theory, Bueno de Mesquita et al. 2003).</li>
+      <li><b>Binary capture.</b> Partial or contested loyalty, bureaucratic drift and principal–agent slack are not represented.</li>
+      <li><b>Uneven units.</b> Aggregation differs across cases (US states vs Russian federal districts), which affects cross-system comparisons of damage shares.</li>
+      <li><b>Information.</b> Information flow, a central failure mode of autocracies, is discussed but not modelled.</li>
+      <li><b>Case selection.</b> The 17 systems were chosen for pedagogical contrast, not sampled; generalisation from them is not warranted.</li>
+      <li><b>Separate models.</b> The drift model and the network model are not coupled.</li>
+    </ul>
+
+    <h3 id="m-refs">10. References</h3>
+    <p class="note">Compiled from memory. Check editions and page numbers before citing.</p>
+    <ol class="refs" id="method-refs"></ol>
+  </article>
+</section>
+
 <section class="lessons" aria-labelledby="h-lessons" data-view="lessons">
   <div class="section-head"><div class="eyebrow">So far</div><h2 id="h-lessons">Lessons that carry across systems</h2><p>Click a lesson for the full explanation, the evidence behind it, and an experiment that shows it.</p></div>
   <div class="lesson-grid" id="lesson-grid"></div>
@@ -207,7 +292,7 @@
 </section>
 
 <footer>
-  <p>The networks are simplified on purpose: a few dozen nodes stand in for institutions of millions of people, and the weights are my estimates to show each shape's logic, not measurements. Facts come from general knowledge up to mid-2026, with no live sources. Rojava's structures in particular were being folded into the Syrian state through 2025–26.</p>
+  <p><a href="#method">Methods, data, limitations and references</a>. The networks are simplified on purpose: a few dozen nodes stand in for institutions of millions of people, and the weights are my estimates to show each shape's logic, not measurements. Facts come from general knowledge up to mid-2026, with no live sources. Rojava's structures in particular were being folded into the Syrian state through 2025–26.</p>
   <p>Next steps: add more systems (Switzerland, Venice, a cooperative, a DAO), let you edit weights, and connect the two experiments so drift reshapes the network itself.</p>
 </footer>
 </div>

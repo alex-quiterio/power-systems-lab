@@ -17,3 +17,8 @@ section{padding-block:40px 8px;display:grid;gap:18px}
 .section-head{display:grid;gap:6px}
 .section-head p{max-width:68ch;color:var(--muted)}
 section>*,.bench>*,.lab>*{min-width:0}
+select{appearance:none;-webkit-appearance:none;font:500 .9rem var(--body);color:var(--ink);background-color:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 2.4rem 7px 10px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+select:hover{border-color:var(--ink)}
+select:focus-visible{outline:2px solid var(--command);outline-offset:2px}

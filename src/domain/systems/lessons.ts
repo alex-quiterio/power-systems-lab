@@ -1,5 +1,6 @@
 import type { SystemKey } from "@domain/network";
 import type { Forces } from "@domain/drift";
+import type { RefKey } from "./references.ts";
 
 export type LessonAction =
   | { kind: "strike"; label: string; system: SystemKey; captured?: string[]; offline?: string[]; norm?: number; informal?: boolean }
@@ -14,6 +15,8 @@ export interface Lesson {
   detail: string[];
   systems: SystemKey[];
   actions: LessonAction[];
+  /** Works in the literature that develop or test the idea. */
+  refs: RefKey[];
 }
 
 export const LESSONS: Lesson[] = [
@@ -31,6 +34,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture North Korea's leader", system: "nk", captured: ["leader"] },
       { kind: "strike", label: "Capture the US President", system: "us", captured: ["pres"] },
     ],
+    refs: ["geddes2018", "svolik2012", "albert2000"],
   },
   {
     id: "willing",
@@ -46,6 +50,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Captured President, checks at 100%", system: "us", captured: ["pres"], norm: 1 },
       { kind: "strike", label: "Same, checks at 30%", system: "us", captured: ["pres"], norm: 0.3 },
     ],
+    refs: ["madison1788", "levitsky2018", "helmke2004"],
   },
   {
     id: "veto",
@@ -61,6 +66,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture Russia's Security Council seat", system: "un", captured: ["ru"] },
       { kind: "path", label: "Compare the EU and the UN", path: "unions" },
     ],
+    refs: ["tsebelis2002", "scharpf1988"],
   },
   {
     id: "informal",
@@ -73,6 +79,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["rj", "jp", "ru"],
     actions: [{ kind: "strike", label: "Capture Rojava's party, informal on, checks at 40%", system: "rj", captured: ["pyd"], informal: true, norm: 0.4 }],
+    refs: ["helmke2004", "bdm2003"],
   },
   {
     id: "wiring",
@@ -88,6 +95,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture the President, formal view", system: "ru", captured: ["pres"] },
       { kind: "strike", label: "Same, with informal power", system: "ru", captured: ["pres"], informal: true },
     ],
+    refs: ["levitsky2010", "schedler2006", "ginsburg2014"],
   },
   {
     id: "succession",
@@ -103,6 +111,7 @@ export const LESSONS: Lesson[] = [
       { kind: "path", label: "Compare North Korea and China", path: "dynasty" },
       { kind: "strike", label: "Knock out Iran's Supreme Leader", system: "ir", offline: ["leader"] },
     ],
+    refs: ["svolik2012", "geddes2018"],
   },
   {
     id: "referees",
@@ -115,6 +124,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["in", "ca", "ir"],
     actions: [{ kind: "strike", label: "Capture India's Election Commission", system: "in", captured: ["ec"] }],
+    refs: ["levitsky2018", "levitsky2010"],
   },
   {
     id: "rulebooks",
@@ -130,6 +140,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture Hungary", system: "eu", captured: ["HU"] },
       { kind: "strike", label: "Capture the four largest states", system: "eu", captured: ["DE", "FR", "IT", "ES"] },
     ],
+    refs: ["moravcsik1998", "scharpf1988", "tsebelis2002"],
   },
   {
     id: "nocentre",
@@ -145,6 +156,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture the PUK", system: "kd", captured: ["puk"] },
       { kind: "path", label: "Compare the Kurds and Rojava", path: "partwhole" },
     ],
+    refs: ["scott2009", "ocalan2011"],
   },
   {
     id: "blueprint",
@@ -157,6 +169,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["cn", "vn"],
     actions: [{ kind: "path", label: "Compare China and Vietnam", path: "blueprint" }],
+    refs: ["malesky2011", "svolik2012"],
   },
   {
     id: "turnover",
@@ -169,6 +182,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["jp", "cn"],
     actions: [{ kind: "path", label: "Compare Japan and China", path: "oneparty" }],
+    refs: ["pempel1990", "magaloni2006"],
   },
   {
     id: "elections",
@@ -184,6 +198,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture Iran's Supreme Leader", system: "ir", captured: ["leader"] },
       { kind: "path", label: "Compare Russia and Iran", path: "managed" },
     ],
+    refs: ["schedler2006", "gandhi2009", "levitsky2010"],
   },
   {
     id: "constitution",
@@ -196,6 +211,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["mm"],
     actions: [{ kind: "strike", label: "Capture Myanmar's army chief", system: "mm", captured: ["cinc"] }],
+    refs: ["ginsburg2014", "finer1962"],
   },
   {
     id: "rotation",
@@ -211,6 +227,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Knock out the Zapatista command", system: "zp", offline: ["ccri"] },
       { kind: "path", label: "Compare Rojava and the Zapatistas", path: "communes" },
     ],
+    refs: ["manin1997", "ostrom2010"],
   },
   {
     id: "suspension",
@@ -226,6 +243,7 @@ export const LESSONS: Lesson[] = [
       { kind: "path", label: "Compare the EU and the African Union", path: "continents" },
       { kind: "strike", label: "Knock out the Peace and Security Council", system: "au", offline: ["psc"] },
     ],
+    refs: ["tsebelis2002"],
   },
   {
     id: "small",
@@ -241,6 +259,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture the 13 smallest US states", system: "us", captured: ["WY", "VT", "AK", "ND", "SD", "DE", "MT", "RI", "ME", "NH", "HI", "WV", "ID"] },
       { kind: "strike", label: "Capture the 4 largest US states", system: "us", captured: ["CA", "TX", "FL", "NY"] },
     ],
+    refs: ["dahl2001", "lijphart1999", "tsebelis2002"],
   },
   {
     id: "terms",
@@ -256,6 +275,7 @@ export const LESSONS: Lesson[] = [
       { kind: "path", label: "Compare the US and Canada", path: "exec" },
       { kind: "strike", label: "Knock out Canada's Prime Minister", system: "ca", offline: ["pm"] },
     ],
+    refs: ["linz1990", "cheibub2007"],
   },
   {
     id: "federalism",
@@ -271,6 +291,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture India's Prime Minister", system: "in", captured: ["pm"] },
       { kind: "strike", label: "Capture the US President", system: "us", captured: ["pres"] },
     ],
+    refs: ["stepan1999", "weingast1995"],
   },
   {
     id: "army",
@@ -286,6 +307,7 @@ export const LESSONS: Lesson[] = [
       { kind: "path", label: "Compare Myanmar and Iran", path: "guardians" },
       { kind: "strike", label: "Capture Russia's armed forces", system: "ru", captured: ["army"] },
     ],
+    refs: ["huntington1957", "finer1962", "svolik2012"],
   },
   {
     id: "speed",
@@ -301,6 +323,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Knock out North Korea's leader", system: "nk", offline: ["leader"] },
       { kind: "strike", label: "Knock out Rojava's General Council", system: "rj", offline: ["gc"] },
     ],
+    refs: ["ostrom2010", "albert2000", "tsebelis2002"],
   },
   {
     id: "subsidiarity",
@@ -313,6 +336,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["au", "eu", "zp"],
     actions: [{ kind: "strike", label: "Knock out the African Union Commission", system: "au", offline: ["commission"] }],
+    refs: ["hooghe2003", "ostrom2010"],
   },
   {
     id: "exit",
@@ -325,6 +349,7 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["eu", "au", "un"],
     actions: [{ kind: "path", label: "Compare the EU and the African Union", path: "continents" }],
+    refs: ["hirschman1970"],
   },
   {
     id: "money",
@@ -340,6 +365,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "African Union with informal power", system: "au", informal: true },
       { kind: "strike", label: "Iran with informal power", system: "ir", informal: true },
     ],
+    refs: ["bdm2003", "ross2001"],
   },
   {
     id: "consent",
@@ -355,6 +381,7 @@ export const LESSONS: Lesson[] = [
       { kind: "strike", label: "Capture Saudi Arabia", system: "al", captured: ["SA"] },
       { kind: "path", label: "Compare the African Union and the Arab League", path: "overlap" },
     ],
+    refs: ["barnett2007", "hirschman1970"],
   },
   {
     id: "pressure",
@@ -367,5 +394,6 @@ export const LESSONS: Lesson[] = [
     ],
     systems: ["us", "mm", "rj"],
     actions: [{ kind: "drift", label: "Run the US under high threat and low participation", system: "us", forces: { threat: 90, participation: 25, checks: 35 } }],
+    refs: ["michels1911", "lasswell1941", "levitsky2018"],
   },
 ];

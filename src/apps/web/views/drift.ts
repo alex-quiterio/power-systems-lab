@@ -1,12 +1,12 @@
-import { REGIME_BANDS, SYSTEMS, SYSTEM_ORDER, type Forces, type Regime, type SystemKey } from "@domain";
+import { REGIME_BANDS, SYSTEMS, SYSTEM_GROUPS, isSystemKey, type Forces, type Regime, type SystemKey } from "@domain";
 import { DRIFT_HORIZON, DriftSession } from "@application";
-import { byId, svg } from "../dom.ts";
+import { byId, paramText, svg } from "../dom.ts";
 
-const KNOBS: Array<[keyof Forces, string]> = [
-  ["accumulation", "a"],
-  ["checks", "b"],
-  ["participation", "q"],
-  ["threat", "t"],
+const KNOBS: Array<[keyof Forces, string, string]> = [
+  ["accumulation", "a", "α"],
+  ["checks", "b", "b₀"],
+  ["participation", "q", "q₀"],
+  ["threat", "t", "θ"],
 ];
 const REGIME_TEXT: Record<Regime, string> = {
   Diffuse: "Many small centres. Hard to capture, and hard to act together.",
@@ -27,7 +27,7 @@ export function mountDrift() {
   let frame = 0;
 
   function draw() {
-    const root = byId<SVGSVGElement>("drift");
+    const root = byId<SVGSVGElement>("drift-chart");
     root.textContent = "";
     const L = 44, R = 10, T = 12, B = 30, W = 640, H = 300;
     const iw = W - L - R, ih = H - T - B;
@@ -41,7 +41,7 @@ export function mountDrift() {
     }
     for (const v of [0, 0.25, 0.5, 0.75, 1]) {
       svg("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v), stroke: "var(--line)", "stroke-width": 1 }, root);
-      svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, root).textContent = `${v * 100}%`;
+      svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, root).textContent = v.toFixed(2);
     }
     for (let v = 0; v <= DRIFT_HORIZON; v += 100) svg("text", { x: x(v), y: H - 10, "text-anchor": "middle" }, root).textContent = v === 0 ? "year 0" : String(v);
     const last = session.history[session.history.length - 1]!;
@@ -85,31 +85,32 @@ export function mountDrift() {
   }
 
   function syncKnobs() {
-    for (const [key, short] of KNOBS) {
+    for (const [key, short, sym] of KNOBS) {
       byId<HTMLInputElement>(`k-${short}`).value = String(session.forces[key]);
-      byId(`o-${short}`).textContent = `${session.forces[key]}%`;
+      showKnob(short, sym, session.forces[key]);
     }
-    document.querySelectorAll<HTMLButtonElement>("#presets .btn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === session.kind)));
+    byId<HTMLSelectElement>("preset").value = session.kind;
   }
 
-  for (const key of SYSTEM_ORDER) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "btn";
-    b.dataset.k = key;
-    b.textContent = SYSTEMS[key].shortName;
-    b.addEventListener("click", () => {
-      setRunning(false);
-      session.load(key);
-      syncKnobs();
-      draw();
-    });
-    byId("presets").appendChild(b);
+  const preset = byId<HTMLSelectElement>("preset");
+  preset.innerHTML = SYSTEM_GROUPS.map((g) => `<optgroup label="${g.title}">${g.keys.map((k) => `<option value="${k}">${SYSTEMS[k].shortName}</option>`).join("")}</optgroup>`).join("");
+  preset.addEventListener("change", () => {
+    if (!isSystemKey(preset.value)) return;
+    setRunning(false);
+    session.load(preset.value);
+    syncKnobs();
+    draw();
+  });
+  function showKnob(short: string, sym: string, v: number) {
+    const p = paramText(v);
+    byId(`o-${short}`).textContent = `${sym} = ${p.value}`;
+    byId(`lv-${short}`).textContent = p.level.charAt(0).toUpperCase() + p.level.slice(1);
   }
-  for (const [key, short] of KNOBS) {
+
+  for (const [key, short, sym] of KNOBS) {
     byId<HTMLInputElement>(`k-${short}`).addEventListener("input", (e) => {
       session.forces[key] = Number((e.target as HTMLInputElement).value);
-      byId(`o-${short}`).textContent = `${session.forces[key]}%`;
+      showKnob(short, sym, session.forces[key]);
     });
   }
   byId("run").addEventListener("click", () => setRunning(!running));

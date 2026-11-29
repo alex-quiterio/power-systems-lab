@@ -16,3 +16,5 @@ footer{padding-top:36px;font-size:.8rem;color:var(--muted);display:grid;gap:6px;
 .lesson-actions,.lesson-systems{display:flex;flex-wrap:wrap;gap:8px}
 .chip-sm{font:600 .82rem var(--body);padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer}
 .lesson-nav{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.lesson-card .cites{font-family:var(--mono);font-size:.7rem;color:var(--muted);line-height:1.4}
+.lesson-refs{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.84rem;color:var(--muted)}
