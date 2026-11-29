@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { COMPARISON_PATHS, LEARNING_PATHS, type LessonAction } from "@domain";
-import { DRIFT_HORIZON, DriftSession, FeedbackSession, OUTCOME_LABELS, evaluateScenario, evaluateStrike } from "@application";
+import { DRIFT_HORIZON, DriftSession, FeedbackSession, OUTCOME_LABELS, evaluateScenario, evaluateStrike, rankWeakPoints } from "@application";
 
 type Of<K extends LessonAction["kind"]> = Extract<LessonAction, { kind: K }>;
 
@@ -79,5 +79,24 @@ describe("learning paths", () => {
     expect([...strike(step("slide", 2).action as Of<"strike">).outcome.captured]).toContain("agencies");
     expect(feedback(step("slide", 3).action as Of<"feedback">).letGo).toBeNull();
     expect(strike(step("slide", 4).action as Of<"strike">).workingShare).toBeLessThan(0.1);
+  });
+});
+
+describe("spot the weak point", () => {
+  test("each answer is the node the lab ranks worst, in the step's own mode", () => {
+    const p = LEARNING_PATHS.find((x) => x.id === "weak")!;
+    for (const s of p.steps) {
+      const a = s.action as Of<"strike">;
+      const mode = a.offline?.length ? "knockout" : "capture";
+      const target = (a.offline ?? a.captured)![0];
+      expect(rankWeakPoints(a.system, mode, a.norm ?? 1, !!a.informal)[0]!.id).toBe(target!);
+    }
+  });
+
+  test("China: knocking out the leader does little, capturing him does the most", () => {
+    const ko = rankWeakPoints("cn", "knockout", 1, false);
+    expect(ko.find((w) => w.id === "gs")!.lost).toBeLessThan(0.15);
+    expect(ko[0]!.lost).toBeGreaterThan(0.8);
+    expect(rankWeakPoints("cn", "capture", 1, false)[0]!.lost).toBeGreaterThan(0.9);
   });
 });

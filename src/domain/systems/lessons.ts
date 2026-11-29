@@ -4,7 +4,7 @@ import type { CrisisKey, Loop } from "@domain/feedback";
 import type { RefKey } from "./references.ts";
 
 export type LessonAction =
-  | { kind: "strike"; label: string; system: SystemKey; captured?: string[]; offline?: string[]; norm?: number; informal?: boolean }
+  | { kind: "strike"; label: string; system: SystemKey; captured?: string[]; offline?: string[]; norm?: number; informal?: boolean; /** Also rank every node's weakness. */ rank?: boolean }
   | { kind: "path"; label: string; path: string }
   | { kind: "drift"; label: string; system: SystemKey; forces?: Partial<Forces> }
   | { kind: "feedback"; label: string; system: SystemKey; crisis?: CrisisKey; loop?: Partial<Loop> };

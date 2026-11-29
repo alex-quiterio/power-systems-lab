@@ -137,7 +137,7 @@ export function mountLearning(handlers: LearningHandlers) {
           <div class="lp-opts">${options}</div>
           ${
             ran
-              ? `<div class="lp-reveal"><p>${verdict}${escapeHtml(s.explain)}</p><p class="lp-look"><b>Look:</b> ${escapeHtml(s.look)}</p></div>`
+              ? `<div class="lp-reveal"><p>${verdict}${escapeHtml(s.explain)}</p><p class="lp-look"><b>Look:</b> ${escapeHtml(s.look)} Fold this panel with ▾ to see the whole page.</p></div>`
               : `<p class="note">${pick === null ? "Make a guess first, then run the experiment." : "Locked in."}</p>`
           }
           <div class="lp-actions">

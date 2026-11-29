@@ -153,8 +153,10 @@ export function mountBench() {
 
   return {
     /** Open a system with a preset strike, used by lessons and scorecards. */
-    open(key: SystemKey, strike: { captured?: string[]; offline?: string[]; norm?: number; informal?: boolean } = {}) {
+    open(key: SystemKey, strike: { captured?: string[]; offline?: string[]; norm?: number; informal?: boolean; rank?: boolean } = {}) {
       byId(`tab-${key}`).click();
+      // Match the mode to the strike, so further clicks and the ranking use it.
+      byId(strike.offline?.length && !strike.captured?.length ? "mode-knockout" : "mode-capture").click();
       state.informal = !!strike.informal;
       informalBox.checked = state.informal;
       state.norm = strike.norm ?? 1;
@@ -164,6 +166,7 @@ export function mountBench() {
       strike.captured?.forEach((id) => state.captured.add(id));
       strike.offline?.forEach((id) => state.offline.add(id));
       render({ animate: true });
+      if (strike.rank) showWeakPoints();
     },
   };
 }
