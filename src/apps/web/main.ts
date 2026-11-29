@@ -6,7 +6,9 @@ import { mountDrift } from "./views/drift.ts";
 import { mountPair } from "./views/pair.ts";
 import { mountLessons } from "./views/lessons.ts";
 import { go, mountRouter } from "./router.ts";
+import { mountBackdrop } from "./views/backdrop.ts";
 
+mountBackdrop();
 renderKinds();
 const bench = mountBench();
 const pair = mountPair();

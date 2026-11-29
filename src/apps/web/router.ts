@@ -29,7 +29,20 @@ function show(view: View) {
   window.scrollTo(0, 0);
 }
 
+/** Number keys 1–6 switch pages, unless the viewer is typing or holding a modifier. */
+function onKey(e: KeyboardEvent) {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.defaultPrevented) return;
+  const el = e.target as HTMLElement | null;
+  if (el && (el.isContentEditable || /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName))) return;
+  const n = Number(e.key);
+  if (!Number.isInteger(n) || n < 1 || n > VIEWS.length) return;
+  e.preventDefault();
+  document.querySelectorAll<HTMLDialogElement>("dialog[open]").forEach((d) => d.close());
+  go(VIEWS[n - 1]!);
+}
+
 export function mountRouter() {
   window.addEventListener("hashchange", () => show(currentView()));
+  window.addEventListener("keydown", onKey);
   show(currentView());
 }

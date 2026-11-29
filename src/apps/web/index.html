@@ -6,6 +6,7 @@
 <!-- build:head -->
 <title>Power Systems Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141C25%22/%3E%3Cpath d=%22M16 9 L8 22 M16 9 L16 22 M16 9 L24 22%22 stroke=%22%23E5EAF0%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2216%22 cy=%229%22 r=%224%22 fill=%22%23141C25%22 stroke=%22%23E5EAF0%22 stroke-width=%222.2%22/%3E%3Ccircle cx=%228%22 cy=%2222%22 r=%223.2%22 fill=%22%23141C25%22 stroke=%22%23E5EAF0%22 stroke-width=%222%22/%3E%3Ccircle cx=%2216%22 cy=%2222%22 r=%223.2%22 fill=%22%23141C25%22 stroke=%22%23E5EAF0%22 stroke-width=%222%22/%3E%3Ccircle cx=%2224%22 cy=%2222%22 r=%223.2%22 fill=%22%23F2625C%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -31,14 +32,14 @@
 
 <nav class="topnav" aria-label="Sections">
   <div class="topnav-inner">
-    <a class="brand" href="#overview">Power Systems Lab</a>
+    <a class="brand" href="#overview"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M16 8 L7 23 M16 8 L16 23 M16 8 L25 23" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M7 23 L16 23" fill="none" stroke="var(--check)" stroke-width="1.8" stroke-dasharray="2.5 2.5"/><circle cx="16" cy="8" r="4.6" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="8" r="1.7" fill="currentColor"/><circle cx="7" cy="23" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="23" r="3.6" fill="var(--bg)" stroke="currentColor" stroke-width="2.2"/><circle cx="25" cy="23" r="3.6" fill="var(--captured)" stroke="var(--captured)" stroke-width="2.2"/></svg><span>Power Systems Lab</span></a>
     <div class="topnav-links" id="topnav-links">
-      <a href="#overview" data-view-link="overview">Overview</a>
-      <a href="#systems" data-view-link="systems">Systems</a>
-      <a href="#compare" data-view-link="compare">Compare</a>
-      <a href="#scorecard" data-view-link="scorecard">Scorecard</a>
-      <a href="#drift" data-view-link="drift">Drift</a>
-      <a href="#lessons" data-view-link="lessons">Lessons</a>
+      <a href="#overview" data-view-link="overview" aria-keyshortcuts="1"><kbd>1</kbd>Overview</a>
+      <a href="#systems" data-view-link="systems" aria-keyshortcuts="2"><kbd>2</kbd>Systems</a>
+      <a href="#compare" data-view-link="compare" aria-keyshortcuts="3"><kbd>3</kbd>Compare</a>
+      <a href="#scorecard" data-view-link="scorecard" aria-keyshortcuts="4"><kbd>4</kbd>Scorecard</a>
+      <a href="#drift" data-view-link="drift" aria-keyshortcuts="5"><kbd>5</kbd>Drift</a>
+      <a href="#lessons" data-view-link="lessons" aria-keyshortcuts="6"><kbd>6</kbd>Lessons</a>
     </div>
   </div>
 </nav>
@@ -59,12 +60,13 @@
 
 <section class="guide" data-view="overview" aria-label="What's here">
   <div class="guide-grid">
-    <a class="guide-card" href="#systems"><b>Systems</b><span>Strike a node in any of 15 systems and watch what fails.</span></a>
+    <a class="guide-card" href="#systems"><b>Systems</b><span>Strike a node in any of 17 systems and watch what fails.</span></a>
     <a class="guide-card" href="#compare"><b>Compare</b><span>Apply the same strike to two systems side by side, with insights.</span></a>
-    <a class="guide-card" href="#scorecard"><b>Scorecard</b><span>Every system measured and scored in one table.</span></a>
+    <a class="guide-card" href="#scorecard"><b>Scorecard</b><span>One card per system: its weak points, scores and drift.</span></a>
     <a class="guide-card" href="#drift"><b>Drift</b><span>Watch power concentrate or spread over centuries.</span></a>
     <a class="guide-card" href="#lessons"><b>Lessons</b><span>What carries across systems.</span></a>
   </div>
+  <p class="note keys-hint">Tip: press 1 to 6 to jump between pages.</p>
 </section>
 
 <section id="kinds" aria-labelledby="h-kinds" data-view="overview">

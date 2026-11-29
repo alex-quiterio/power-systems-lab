@@ -1,7 +1,8 @@
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .topnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:2px solid var(--ink);margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px)))}
 .topnav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px 24px;padding-block:10px;padding-inline:max(16px, env(safe-area-inset-left,0px));flex-wrap:wrap}
-.brand{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .logo{flex:none}
 .topnav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;max-width:100%}
 .topnav-links::-webkit-scrollbar{display:none}
 .topnav-links a{font:600 .9rem var(--body);color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:6px;white-space:nowrap}
@@ -15,3 +16,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .guide-card b{font-family:var(--display);font-size:1.05rem}
 .guide-card span{font-size:.85rem;color:var(--muted)}
 .guide-card:hover{border-color:var(--ink)}
+.topnav-links kbd{font:500 .68rem var(--mono);display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;margin-right:7px;border:1px solid var(--line);border-radius:4px;color:var(--muted);vertical-align:1px}
+.topnav-links a[aria-current="page"] kbd{border-color:currentColor;color:inherit;opacity:.8}
+@media (max-width:600px){.topnav-links kbd{display:none}}
+#backdrop{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+.topnav{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.keys-hint{margin-top:10px}
+@media (max-width:600px){.keys-hint{display:none}}
